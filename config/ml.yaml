@@ -1,0 +1,7 @@
+# Paramètres de la cible et du modèle (Salah, tâche 2.2).
+fenetre_obs_h: 48
+horizon_jours: 14
+min_etoiles_48h: 1
+quantile_top: 0.90
+seuil_top_etoiles_14j: null   # fixé après l'exploration (tâche 2.3)
+part_train: 0.70

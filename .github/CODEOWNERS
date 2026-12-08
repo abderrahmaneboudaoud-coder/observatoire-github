@@ -1,0 +1,35 @@
+# Remplacer @selimane-gh, @abderrahmane-gh et @salah-gh par les vrais noms d'utilisateur GitHub.
+# Le propriétaire d'un fichier est demandé automatiquement en relecture.
+
+*                                  @selimane-gh @abderrahmane-gh @salah-gh
+
+# Code partagé et configuration : relu par les trois
+/common/                           @selimane-gh @abderrahmane-gh @salah-gh
+/config/                           @selimane-gh @abderrahmane-gh @salah-gh
+
+# A : Temps réel (Selimane)
+/ingestion/producer.py             @selimane-gh
+/ingestion/replay_simulator.py     @selimane-gh
+/streaming/                        @selimane-gh
+/dashboard/                        @selimane-gh
+/docker-compose.yml                @selimane-gh @abderrahmane-gh
+
+# B : Lakehouse et orchestration (Abderrahmane)
+/ingestion/download_gharchive.py   @abderrahmane-gh
+/ingestion/upload_volume.py        @abderrahmane-gh
+/ingestion/enrich_repos.py         @abderrahmane-gh
+/databricks/01_bronze.py           @abderrahmane-gh
+/databricks/02_silver.py           @abderrahmane-gh
+/databricks/03_gold.py             @abderrahmane-gh
+/databricks/04_quality_checks.py   @abderrahmane-gh
+/dags/                             @abderrahmane-gh
+
+# C : Analytics et restitution (Salah)
+/databricks/_config.py             @salah-gh
+/databricks/00_setup.py            @salah-gh
+/databricks/05_features.py         @salah-gh
+/databricks/06_train_model.py      @salah-gh
+/databricks/07_export_model.py     @salah-gh
+/databricks/99_faisabilite.py      @salah-gh
+/models/                           @salah-gh
+/report/                           @salah-gh

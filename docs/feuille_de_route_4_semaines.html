@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feuille de route en 4 semaines · Observatoire GitHub · Databricks</title>
+<meta name="color-scheme" content="light dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;500;600;700&family=DM+Mono&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#1E2761;--gold:#E8B84B;--teal:#0f766e;--bg:#f4f6ff;--card:#fff;--border:#dde3f5;--text:#1a2040;--muted:#5b6380;
+--soft:#eef1fb;--hero:#1E2761;--link:#1E2761;--a:#1d4ed8;--b:#0f766e;--c:#b45309;--ok:#15803d;--warn:#b91c1c;--dbx:#d9480f}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1430;--card:#171d40;--border:#2a3363;--text:#e6e9f5;--muted:#a3abc9;
+--soft:#1e2550;--hero:#141a3c;--link:#E8B84B;--a:#93b4ff;--b:#5eead4;--c:#fcd34d;--ok:#4ade80;--warn:#fca5a5;--dbx:#ffa94d}}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;font-size:16px}
+a{color:var(--link);text-underline-offset:3px}
+header{background:var(--hero);color:#fff}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+.hero{padding:30px 16px 34px;max-width:1040px;margin:0 auto}
+.kicker{color:var(--gold);font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-weight:600}
+h1{font-family:'DM Serif Display',serif;font-weight:400;font-size:clamp(28px,5vw,40px);line-height:1.15;margin:6px 0 10px}
+.lead{max-width:780px;opacity:.9}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.chip{border:1px solid rgba(255,255,255,.35);border-radius:99px;padding:3px 12px;font-size:13px}
+nav.toc{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--border)}
+nav.toc .wrap{display:flex;gap:6px;overflow-x:auto;padding:8px 16px}
+nav.toc a{white-space:nowrap;text-decoration:none;font-size:14px;padding:4px 10px;border-radius:99px;border:1px solid var(--border);color:var(--text)}
+nav.toc a:hover{background:var(--soft)}
+main{max-width:1040px;margin:0 auto;padding:26px 16px 56px}
+section{margin:0 0 42px;scroll-margin-top:60px}
+h2{font-family:'DM Serif Display',serif;font-weight:400;font-size:clamp(22px,3.5vw,28px);margin-bottom:4px}
+h2::after{content:'';display:block;width:56px;height:3px;background:var(--gold);margin-top:6px}
+h3{font-size:17px;margin:14px 0 6px}
+h4{font-size:15px;margin:12px 0 4px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+p,ul,ol{margin:10px 0}ul,ol{padding-left:22px}li{margin:3px 0}
+.muted{color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px 20px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.tbl{width:100%;border-collapse:collapse;font-size:15px;background:var(--card);border-radius:12px;overflow:hidden}
+.tbl th,.tbl td{border-bottom:1px solid var(--border);padding:9px 12px;text-align:left;vertical-align:top}
+.tbl th{background:var(--soft);font-weight:600}
+.scroll{overflow-x:auto}
+code,pre{font-family:'DM Mono',monospace;font-size:.88em}
+code{background:var(--soft);border:1px solid var(--border);padding:1px 5px;border-radius:5px}
+pre{background:var(--soft);border:1px solid var(--border);border-radius:10px;padding:14px;overflow-x:auto;line-height:1.5}
+.rule{border-left:4px solid var(--teal);background:var(--card);border-radius:0 12px 12px 0;padding:14px 18px;margin:12px 0}
+.alert{border-left:4px solid var(--warn);background:var(--card);border-radius:0 12px 12px 0;padding:14px 18px;margin:12px 0}
+.role{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.04em;border:1px solid currentColor;border-radius:6px;padding:1px 7px;margin-right:6px}
+.role.A{color:var(--a)}.role.B{color:var(--b)}.role.C{color:var(--c)}.role.T{color:var(--muted)}
+.where{display:inline-block;font-size:11px;font-weight:700;border-radius:5px;padding:1px 6px;margin-right:6px;color:#fff;background:var(--muted)}
+.where.dbx{background:var(--dbx)}.where.cs{background:var(--navy)}
+@media (prefers-color-scheme:dark){.where.cs{background:#3b4a9a}.where.dbx{color:#1E2761}}
+/* Architecture */
+.arch{display:grid;gap:14px;grid-template-columns:1fr 1fr}
+@media (max-width:720px){.arch{grid-template-columns:1fr}}
+.zone{border:2px solid var(--border);border-radius:14px;padding:14px 16px;background:var(--card)}
+.zone.cs{border-color:var(--navy)}.zone.dbx{border-color:var(--dbx)}
+@media (prefers-color-scheme:dark){.zone.cs{border-color:#5b6bc9}}
+.zone h3{margin-top:0}
+.flow{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.flow span{background:var(--soft);border-radius:8px;padding:6px 10px;font-size:14px}
+.flow i{font-style:normal;color:var(--muted);text-align:center;font-size:13px}
+.bridge{grid-column:1/-1;text-align:center;font-size:14px;background:var(--soft);border:1px dashed var(--border);border-radius:10px;padding:10px}
+/* Semaines */
+.jalon{background:var(--card);border:1px solid var(--border);border-radius:14px;margin:0 0 16px;overflow:hidden}
+.jalon>summary{list-style:none;cursor:pointer;padding:16px 20px;display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center}
+.jalon>summary::-webkit-details-marker{display:none}
+.badge{background:var(--navy);color:#fff;font-weight:700;border-radius:10px;padding:8px 10px;min-width:62px;text-align:center;font-size:15px;line-height:1.15}
+.badge small{display:block;font-weight:500;font-size:11px;opacity:.85}
+@media (prefers-color-scheme:dark){.badge{background:var(--gold);color:#1E2761}}
+.jt{font-weight:700;font-size:17px}.jt span{display:block;font-weight:400;font-size:14px;color:var(--muted)}
+.prog{min-width:120px;text-align:right;font-size:13px;color:var(--muted)}
+.bar{height:6px;background:var(--soft);border-radius:99px;overflow:hidden;margin-top:4px}
+.bar i{display:block;height:100%;width:0;background:var(--ok);transition:width .25s}
+.jbody{padding:4px 20px 18px;border-top:1px solid var(--border)}
+.livrable{background:var(--soft);border-radius:10px;padding:10px 14px;margin:12px 0}
+ul.check{list-style:none;padding-left:0}
+ul.check li{display:flex;gap:10px;align-items:flex-start;padding:4px 0}
+ul.check input{margin-top:5px;width:17px;height:17px;accent-color:var(--ok);flex:none;cursor:pointer}
+ul.check label{cursor:pointer}
+ul.check input:checked+label{color:var(--muted);text-decoration:line-through}
+.dod{font-size:14.5px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 18px}
+.tools button{font:inherit;font-size:14px;border:1px solid var(--border);background:var(--card);color:var(--text);border-radius:99px;padding:5px 14px;cursor:pointer}
+.tools button:hover{background:var(--soft)}
+footer{border-top:1px solid var(--border);color:var(--muted);font-size:14px}
+footer div{max-width:1040px;margin:0 auto;padding:18px 16px}
+@media (max-width:560px){.jalon>summary{grid-template-columns:auto 1fr}.prog{grid-column:1/-1;text-align:left}}
+@media print{nav.toc,.tools{display:none}body{background:#fff;color:#000}.jalon{break-inside:avoid}.jalon:not([open])>.jbody{display:block}}
+</style>
+</head>
+<body>
+<header>
+  <div class="hero">
+    <p class="kicker">Projet fil rouge · Big Data &amp; Applications · ENSIAS · Équipe BI&amp;A · Version 4 semaines</p>
+    <h1>Observatoire du marché des technologies (GitHub) : feuille de route en 4 semaines, avec Databricks</h1>
+    <p class="lead">Les sept jalons J0 à J6 regroupés en quatre semaines, avec une architecture hybride : le temps réel (Kafka, Spark Structured Streaming, MongoDB) tourne dans le Codespace, le lakehouse, le ML et les tableaux de bord dans Databricks Free Edition, et Airflow orchestre l'ensemble.</p>
+    <div class="chips"><span class="chip">API GitHub Events</span><span class="chip">GH Archive</span><span class="chip">Kafka</span><span class="chip">Spark Structured Streaming</span><span class="chip">MongoDB</span><span class="chip">Databricks · Delta Lake</span><span class="chip">MLflow</span><span class="chip">AI/BI Dashboards</span><span class="chip">Airflow</span></div>
+  </div>
+</header>
+
+<nav class="toc" aria-label="Sommaire"><div class="wrap">
+  <a href="#sujet">Sujet</a><a href="#databricks">Databricks : contraintes</a><a href="#archi">Architecture</a><a href="#perimetre">Périmètre réduit</a><a href="#equipe">Équipe</a><a href="#calendrier">Calendrier</a><a href="#semaines">Semaines 1 à 4</a><a href="#final">Livrables finaux</a><a href="#depot">Dépôt</a><a href="#interfaces">Interfaces</a><a href="#risques">Risques</a><a href="#eval">Évaluation</a>
+</div></nav>
+
+<main>
+
+<section id="sujet" aria-labelledby="h-sujet">
+  <h2 id="h-sujet">Le sujet en bref</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Question de recherche</h3>
+      <p>Les signaux d'activité des 48 premières heures d'un dépôt permettent-ils de distinguer un décollage authentique d'une campagne de fausses étoiles, et de prédire sa popularité à <strong>14 jours</strong> ?</p>
+      <p class="muted">Horizon ramené de 30 à 14 jours pour tenir en 4 semaines (moins d'historique à charger).</p>
+    </div>
+    <div class="card">
+      <h3>Les trois sources</h3>
+      <ul>
+        <li><strong>En direct</strong> : API GitHub Events (jeton gratuit, 5 000 requêtes par heure).</li>
+        <li><strong>Historique</strong> : GH Archive, fichiers horaires (environ 2 à 3 Go par jour avant filtrage).</li>
+        <li><strong>Secours</strong> : simulateur de rejeu de GH Archive, au même format que l'API.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Indicateurs clés</h3>
+      <ul>
+        <li><strong>Vitesse</strong> : étoiles et forks gagnés par heure.</li>
+        <li><strong>Accélération</strong> : variation de la vitesse d'une fenêtre à la suivante.</li>
+        <li><strong>Diversité</strong> : nombre de comptes distincts derrière les étoiles.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="databricks" aria-labelledby="h-dbx">
+  <h2 id="h-dbx">Databricks Free Edition : ce qu'il faut savoir</h2>
+  <p>D'après la documentation de Databricks, l'offre gratuite a des limites qui décident de ce qu'on peut y mettre :</p>
+  <div class="scroll"><table class="tbl">
+    <tr><th>Limite</th><th>Conséquence pour le projet</th></tr>
+    <tr><td><strong>Serverless uniquement</strong>, pas de cluster personnalisé, taille et usage de calcul limités</td><td>Pas de cluster qui tourne en permanence ; on travaille sur un volume de données réduit (filtré).</td></tr>
+    <tr><td><strong>Accès Internet sortant limité</strong> à une liste de domaines de confiance (élargi après vérification par LinkedIn)</td><td>Databricks ne pourra peut-être pas joindre <code>api.github.com</code>, <code>data.gharchive.org</code>, Kafka ou MongoDB Atlas. <strong>À tester le jour 1.</strong></td></tr>
+    <tr><td><strong>Streaming serverless</strong> : seuls les déclencheurs <code>availableNow</code> (et <code>once</code>, déconseillé) sont acceptés</td><td>Pas de streaming continu dans Databricks : le temps réel reste dans le Codespace, comme au Lab 6.</td></tr>
+    <tr><td><strong>Jobs</strong> : 5 tâches simultanées au maximum ; un seul SQL warehouse en taille 2X-Small</td><td>Suffisant pour quelques jobs de lots et un tableau de bord.</td></tr>
+    <tr><td><strong>Python et SQL</strong> seulement (pas de R ni de Scala)</td><td>Aucun problème : tout le projet est en Python.</td></tr>
+  </table></div>
+  <p class="alert"><strong>Conclusion :</strong> on garde le temps réel dans le Codespace (déjà maîtrisé grâce aux labs) et on met dans Databricks ce qu'il fait très bien : le lakehouse Delta, le ML avec MLflow et les tableaux de bord. C'est aussi une architecture Lambda facile à justifier : couche vitesse dans le Codespace, couche lots dans Databricks.</p>
+</section>
+
+<section id="archi" aria-labelledby="h-archi">
+  <h2 id="h-archi">Architecture hybride</h2>
+  <div class="arch" role="img" aria-label="Codespace : API GitHub ou rejeu, producteur, Kafka, Spark Structured Streaming, alertes MongoDB, Airflow. Databricks : Volume, Bronze, Silver, Gold, MLflow, tableau de bord.">
+    <div class="zone cs">
+      <h3><span class="where cs">CODESPACE</span>Couche vitesse (temps réel)</h3>
+      <div class="flow">
+        <span>API GitHub Events <em>ou</em> simulateur de rejeu</span><i>↓</i>
+        <span>Producteur Python</span><i>↓</i>
+        <span>Kafka (Docker), topic <code>github.events</code></span><i>↓</i>
+        <span>Spark Structured Streaming : vitesse, accélération</span><i>↓</i>
+        <span>MongoDB : alertes « décollage » et « suspect »</span>
+      </div>
+    </div>
+    <div class="zone dbx">
+      <h3><span class="where dbx">DATABRICKS</span>Couche lots (analytique)</h3>
+      <div class="flow">
+        <span>Volume Unity Catalog : fichiers GH Archive filtrés</span><i>↓</i>
+        <span>Bronze → Silver → Gold (Delta Lake)</span><i>↓</i>
+        <span>Modèle en étoile : faits d'activité, dimensions</span><i>↓</i>
+        <span>ML : LightGBM, suivi dans MLflow</span><i>↓</i>
+        <span>Tableau de bord AI/BI sur la couche Gold</span>
+      </div>
+    </div>
+    <div class="bridge"><strong>Airflow (Codespace)</strong> orchestre le lien : télécharger et filtrer GH Archive → envoyer les fichiers dans le Volume Databricks → lancer le job Databricks (Bronze, Silver, Gold) → contrôles de qualité. Le modèle entraîné dans MLflow est exporté et appliqué au flux dans le Codespace.</div>
+  </div>
+  <p class="rule"><strong>Variante « tout Databricks »</strong> (seulement si le test du jour 1 montre que Databricks joint Internet et Kafka) : Kafka hébergé chez Confluent Cloud, Spark Structured Streaming en <code>availableNow</code> lancé toutes les quelques minutes par un job. Attention : l'essai gratuit de Confluent expire au bout de 30 jours, ou plus tôt si le crédit est épuisé, ce qui couvre tout juste vos 4 semaines. Je déconseille cette variante.</p>
+</section>
+
+<section id="perimetre" aria-labelledby="h-per">
+  <h2 id="h-per">Périmètre réduit pour 4 semaines</h2>
+  <div class="scroll"><table class="tbl">
+    <tr><th>Élément</th><th>Version 7 semaines</th><th>Version 4 semaines</th></tr>
+    <tr><td>Horizon de la cible</td><td>30 jours</td><td><strong>14 jours</strong></td></tr>
+    <tr><td>Historique chargé</td><td>au moins 32 jours, tous types</td><td><strong>16 à 20 jours</strong>, filtrés au téléchargement : <code>WatchEvent</code>, <code>ForkEvent</code>, <code>CreateEvent</code>, <code>IssuesEvent</code>, <code>ReleaseEvent</code>, <code>PullRequestEvent</code></td></tr>
+    <tr><td>Couche Bronze</td><td>tout le JSON brut</td><td>le brut de quelques jours seulement, puis les fichiers filtrés</td></tr>
+    <tr><td>Enrichissement des dépôts</td><td>API Repos avec cache</td><td>seulement pour les dépôts qui ont déclenché une alerte ou figurent dans le top</td></tr>
+    <tr><td>Modèles</td><td>référence, gradient boosting, SHAP</td><td>inchangé (le cœur de la question de recherche)</td></tr>
+    <tr><td>Tableau de bord</td><td>Streamlit ou Metabase</td><td><strong>AI/BI Dashboard de Databricks</strong> sur la couche Gold, plus une page simple des alertes MongoDB</td></tr>
+    <tr><td>Rapports de jalon</td><td>un par semaine</td><td><strong>deux par semaine</strong> (tags J0 à J6 conservés)</td></tr>
+  </table></div>
+  <p class="muted">Prévenez l'enseignant du calendrier compressé et demandez-lui si deux rapports de jalon par semaine lui conviennent.</p>
+</section>
+
+<section id="equipe" aria-labelledby="h-equipe">
+  <h2 id="h-equipe">Répartition de l'équipe</h2>
+  <div class="scroll"><table class="tbl">
+    <tr><th>Rôle</th><th>Membre</th><th>Où</th><th>Responsabilités</th></tr>
+    <tr><td><span class="role A">A</span>Temps réel</td><td>[Nom]</td><td><span class="where cs">CODESPACE</span></td><td>Docker Compose, producteur, simulateur de rejeu, Kafka, Spark Structured Streaming (vitesse, accélération), alertes MongoDB, application du modèle au flux</td></tr>
+    <tr><td><span class="role B">B</span>Lakehouse et orchestration</td><td>[Nom]</td><td><span class="where dbx">DATABRICKS</span> <span class="where cs">CODESPACE</span></td><td>Téléchargement filtré de GH Archive, Volume Unity Catalog, Bronze, Silver, Gold, pseudonymisation, DAG Airflow, contrôles de qualité</td></tr>
+    <tr><td><span class="role C">C</span>Analytics et restitution</td><td>[Nom]</td><td><span class="where dbx">DATABRICKS</span></td><td>Indicateurs métier, jeu d'entraînement, modèles et MLflow, tableau de bord AI/BI, coordination du rapport et de la vidéo</td></tr>
+    <tr><td><span class="role T">Tous</span></td><td>—</td><td></td><td>README, rapports de jalon, GitHub Projects, préparation de la soutenance</td></tr>
+  </table></div>
+</section>
+
+<section id="calendrier" aria-labelledby="h-cal">
+  <h2 id="h-cal">Calendrier en 4 semaines</h2>
+  <div class="scroll"><table class="tbl">
+    <tr><th>Semaine</th><th>Jalons</th><th>Objectif</th><th>Tags Git</th></tr>
+    <tr><td><strong>1</strong></td><td>J0 (jour 2) + J1 (jour 5)</td><td>Sujet validé, comptes créés, faisabilité Databricks testée, cahier des charges</td><td><code>J0</code> <code>J1</code></td></tr>
+    <tr><td><strong>2</strong></td><td>J2 (jour 3) + J3 (jour 5)</td><td>Bronze et Silver dans Databricks ; producteur et simulateur dans Kafka</td><td><code>J2</code> <code>J3</code></td></tr>
+    <tr><td><strong>3</strong></td><td>J4 (jour 3) + J5 (jour 5)</td><td>Alertes MongoDB ; Gold et ML ; DAG Airflow et qualité</td><td><code>J4</code> <code>J5</code></td></tr>
+    <tr><td><strong>4</strong></td><td>J6 (jour 3) + rendu</td><td>Intégration, démo, tableau de bord final ; rapport et vidéo</td><td><code>J6</code> <code>final</code></td></tr>
+  </table></div>
+  <p class="rule">À <strong>chaque jalon</strong> : rapport de jalon envoyé (page Suivi du projet), tag Git posé, au moins la moitié de la Definition of Done cochée. Chaque jalon de J1 à J6 vaut un point de suivi : ne sautez aucun rapport, même court.</p>
+</section>
+
+<section id="semaines" aria-labelledby="h-sem">
+  <h2 id="h-sem">Les semaines, étape par étape</h2>
+  <p class="muted">Cochez les tâches au fur et à mesure : la progression est gardée dans votre navigateur.</p>
+  <div class="tools"><button type="button" id="ouvrir">Tout déplier</button><button type="button" id="fermer">Tout replier</button><button type="button" id="reset">Remettre à zéro</button></div>
+
+  <!-- Semaine 1 -->
+  <details class="jalon" open>
+    <summary><span class="badge">S1<small>J0 + J1</small></span><span class="jt">Lancement et faisabilité<span>Sujet validé, comptes créés, sources et Databricks testés</span></span><span class="prog"><span class="pc">0 %</span><span class="bar"><i></i></span></span></summary>
+    <div class="jbody">
+      <div class="livrable"><strong>Livrables :</strong> rapport J0 (fiche du sujet, justification du sujet libre) et tag <code>J0</code> au jour 2 ; <code>docs/cahier_des_charges.md</code>, résultats des tests de faisabilité, documents d'interface v0 et tag <code>J1</code> au jour 5.</div>
+      <h4>J0 · jours 1 et 2</h4>
+      <ul class="check">
+        <li><input type="checkbox" id="s1-1"><label for="s1-1"><span class="role T">Tous</span>Envoyer le mail à l'enseignant (sujet libre et calendrier sur 4 semaines) et présenter le pitch</label></li>
+        <li><input type="checkbox" id="s1-2"><label for="s1-2"><span class="role A">A</span>Créer le dépôt GitHub (README minimal, <code>.gitignore</code> avec <code>.env</code>) et le Codespace</label></li>
+        <li><input type="checkbox" id="s1-3"><label for="s1-3"><span class="role B">B</span>Créer le tableau GitHub Projects et inviter l'enseignant sur le dépôt et le tableau</label></li>
+        <li><input type="checkbox" id="s1-4"><label for="s1-4"><span class="role C">C</span>Créer les comptes Databricks Free Edition et relier le dépôt GitHub au workspace (dossier Git)</label></li>
+        <li><input type="checkbox" id="s1-5"><label for="s1-5"><span class="role T">Tous</span>Créer un jeton GitHub par membre et le ranger dans <code>.env</code> et dans les secrets Codespaces</label></li>
+      </ul>
+      <h4>J1 · jours 3 à 5</h4>
+      <ul class="check">
+        <li><input type="checkbox" id="s1-6"><label for="s1-6"><span class="role C">C</span><span class="where dbx">DBX</span>Test de faisabilité : depuis un notebook, essayer de joindre <code>api.github.com</code> et <code>data.gharchive.org</code> ; noter ce qui passe et ce qui est bloqué</label></li>
+        <li><input type="checkbox" id="s1-7"><label for="s1-7"><span class="role C">C</span><span class="where dbx">DBX</span>Créer un catalogue, un schéma et un Volume ; y envoyer un fichier depuis le Codespace (CLI ou SDK Databricks)</label></li>
+        <li><input type="checkbox" id="s1-8"><label for="s1-8"><span class="role A">A</span><span class="where cs">CS</span>Tester l'API Events : ETag, <code>X-Poll-Interval</code>, latence réelle, événements reçus par minute</label></li>
+        <li><input type="checkbox" id="s1-9"><label for="s1-9"><span class="role B">B</span><span class="where cs">CS</span>Télécharger une journée de GH Archive : taille avant et après filtrage des types utiles</label></li>
+        <li><input type="checkbox" id="s1-10"><label for="s1-10"><span class="role C">C</span>Écrire les questions métier et les indicateurs (technologies montantes, vitesse, accélération, dépôts suspects)</label></li>
+        <li><input type="checkbox" id="s1-11"><label for="s1-11"><span class="role C">C</span>Contraintes légales : conditions d'utilisation de GitHub, licence CC-BY de GH Archive, loi 09-08, usage non commercial de Databricks Free Edition</label></li>
+        <li><input type="checkbox" id="s1-12"><label for="s1-12"><span class="role T">Tous</span>Valider l'architecture hybride (Lambda) d'après les tests et rédiger les documents d'interface v0</label></li>
+      </ul>
+      <h4>Definition of Done</h4>
+      <ul class="dod"><li>Sujet accepté ; dépôt, tableau et workspace accessibles.</li><li>Les limites de chaque source et de Databricks sont mesurées et écrites.</li><li>L'architecture est choisie et justifiée par les tests.</li></ul>
+    </div>
+  </details>
+
+  <!-- Semaine 2 -->
+  <details class="jalon">
+    <summary><span class="badge">S2<small>J2 + J3</small></span><span class="jt">Données en place<span>Historique dans Databricks, flux dans Kafka</span></span><span class="prog"><span class="pc">0 %</span><span class="bar"><i></i></span></span></summary>
+    <div class="jbody">
+      <div class="livrable"><strong>Livrables :</strong> tables Delta Bronze et Silver sur 16 à 20 jours d'historique et tag <code>J2</code> au jour 3 ; producteur et simulateur publiant dans <code>github.events</code> et tag <code>J3</code> au jour 5.</div>
+      <h4>J2 · Bronze et Silver (jours 1 à 3)</h4>
+      <ul class="check">
+        <li><input type="checkbox" id="s2-1"><label for="s2-1"><span class="role B">B</span><span class="where cs">CS</span>Script de téléchargement filtré : lire chaque fichier horaire en flux, ne garder que les types utiles, écrire en JSON compressé</label></li>
+        <li><input type="checkbox" id="s2-2"><label for="s2-2"><span class="role B">B</span><span class="where cs">CS</span>Envoyer les fichiers filtrés dans le Volume Databricks</label></li>
+        <li><input type="checkbox" id="s2-3"><label for="s2-3"><span class="role B">B</span><span class="where dbx">DBX</span>Bronze : charger les fichiers en Delta avec Auto Loader en <code>availableNow</code>, partitionné par date</label></li>
+        <li><input type="checkbox" id="s2-4"><label for="s2-4"><span class="role B">B</span><span class="where dbx">DBX</span>Silver : typer, dédoublonner par <code>id</code>, pseudonymiser les comptes (hachage avec sel), marquer les bots</label></li>
+        <li><input type="checkbox" id="s2-5"><label for="s2-5"><span class="role C">C</span><span class="where dbx">DBX</span>Explorer la couche Silver : dépôts créés par jour, distribution des étoiles ; fixer le seuil de la cible à 14 jours</label></li>
+      </ul>
+      <h4>J3 · Producteur et simulateur (jours 3 à 5)</h4>
+      <ul class="check">
+        <li><input type="checkbox" id="s2-6"><label for="s2-6"><span class="role A">A</span><span class="where cs">CS</span><code>docker-compose.yml</code> : Kafka, MongoDB, Spark, Airflow</label></li>
+        <li><input type="checkbox" id="s2-7"><label for="s2-7"><span class="role A">A</span><span class="where cs">CS</span>Topic <code>github.events</code> : nombre de partitions justifié, clé = nom du dépôt</label></li>
+        <li><input type="checkbox" id="s2-8"><label for="s2-8"><span class="role A">A</span><span class="where cs">CS</span>Producteur : ETag, <code>X-Poll-Interval</code>, dédoublonnage par <code>id</code>, pseudonymisation, reprise après erreur</label></li>
+        <li><input type="checkbox" id="s2-9"><label for="s2-9"><span class="role A">A</span><span class="where cs">CS</span>Simulateur : relecture des fichiers filtrés triés par <code>created_at</code>, vitesse ×1, ×10, ×100</label></li>
+        <li><input type="checkbox" id="s2-10"><label for="s2-10"><span class="role A">A</span>Vérifier que le producteur et le simulateur produisent exactement le même schéma ; figer l'interface</label></li>
+      </ul>
+      <h4>Definition of Done</h4>
+      <ul class="dod"><li>Bronze et Silver sont relançables sans doublons.</li><li>Aucun identifiant de compte en clair après Silver ou dans Kafka.</li><li>Un consommateur de test lit le topic, quelle que soit la source.</li></ul>
+    </div>
+  </details>
+
+  <!-- Semaine 3 -->
+  <details class="jalon">
+    <summary><span class="badge">S3<small>J4 + J5</small></span><span class="jt">Temps réel, modèle et orchestration<span>Alertes MongoDB, Gold et ML, DAG Airflow</span></span><span class="prog"><span class="pc">0 %</span><span class="bar"><i></i></span></span></summary>
+    <div class="jbody">
+      <div class="livrable"><strong>Livrables :</strong> job de streaming écrivant les alertes dans MongoDB et tag <code>J4</code> au jour 3 ; DAG Airflow de collecte et de qualité, couche Gold et modèle suivi dans MLflow, tag <code>J5</code> au jour 5.</div>
+      <h4>J4 · Alertes en temps réel (jours 1 à 3)</h4>
+      <ul class="check">
+        <li><input type="checkbox" id="s3-1"><label for="s3-1"><span class="role A">A</span><span class="where cs">CS</span>Spark lit le topic et calcule la vitesse : fenêtre d'une heure, pas de 15 minutes, watermark réglé d'après la latence mesurée</label></li>
+        <li><input type="checkbox" id="s3-2"><label for="s3-2"><span class="role A">A</span><span class="where cs">CS</span>Accélération dans <code>foreachBatch</code> (comparaison avec la vitesse précédente stockée dans MongoDB)</label></li>
+        <li><input type="checkbox" id="s3-3"><label for="s3-3"><span class="role A">A</span><span class="where cs">CS</span>Règles d'alerte « décollage » et « suspect » écrites dans la collection <code>alertes</code></label></li>
+        <li><input type="checkbox" id="s3-4"><label for="s3-4"><span class="role B">B</span><span class="where dbx">DBX</span>Gold : <code>fait_activite_horaire</code> et dimensions dépôt, langage, temps ; vitesse lissée et accélération avec <code>lag</code></label></li>
+        <li><input type="checkbox" id="s3-5"><label for="s3-5"><span class="role C">C</span><span class="where dbx">DBX</span>Jeu d'entraînement (signaux à 48 h, cible à 14 jours) et modèle de référence</label></li>
+      </ul>
+      <h4>J5 · Orchestration et qualité (jours 3 à 5)</h4>
+      <ul class="check">
+        <li><input type="checkbox" id="s3-6"><label for="s3-6"><span class="role B">B</span><span class="where cs">CS</span>DAG Airflow : télécharger et filtrer l'heure, envoyer dans le Volume, lancer le job Databricks</label></li>
+        <li><input type="checkbox" id="s3-7"><label for="s3-7"><span class="role B">B</span><span class="where dbx">DBX</span>Job Databricks (Bronze → Silver → Gold) et contrôles de qualité : volume attendu, doublons, valeurs manquantes, part des bots</label></li>
+        <li><input type="checkbox" id="s3-8"><label for="s3-8"><span class="role B">B</span>Vérifier l'idempotence : relancer une heure ne crée pas de doublons</label></li>
+        <li><input type="checkbox" id="s3-9"><label for="s3-9"><span class="role C">C</span><span class="where dbx">DBX</span>LightGBM et analyse SHAP, avec paramètres et métriques enregistrés dans MLflow</label></li>
+        <li><input type="checkbox" id="s3-10"><label for="s3-10"><span class="role C">C</span><span class="where dbx">DBX</span>Tableau de bord AI/BI v1 : technologies montantes, classement des langages, dépôts suspects</label></li>
+      </ul>
+      <h4>Definition of Done</h4>
+      <ul class="dod"><li>Des alertes apparaissent dans MongoDB en mode rejeu.</li><li>Le DAG tourne plusieurs heures de suite ; un contrôle qui échoue bloque la suite.</li><li>Les métriques du modèle (précision, rappel, AUC) sont dans MLflow.</li></ul>
+    </div>
+  </details>
+
+  <!-- Semaine 4 -->
+  <details class="jalon">
+    <summary><span class="badge">S4<small>J6 + rendu</small></span><span class="jt">Intégration et rendu<span>Démo de bout en bout, rapport, vidéo</span></span><span class="prog"><span class="pc">0 %</span><span class="bar"><i></i></span></span></summary>
+    <div class="jbody">
+      <div class="livrable"><strong>Livrables :</strong> pipeline intégré, démonstration de bout en bout et tag <code>J6</code> au jour 3 ; rapport IEEE, vidéo et tag <code>final</code> en fin de semaine.</div>
+      <h4>J6 · Intégration (jours 1 à 3)</h4>
+      <ul class="check">
+        <li><input type="checkbox" id="s4-1"><label for="s4-1"><span class="role C">C</span>Exporter le modèle depuis MLflow et le donner à A</label></li>
+        <li><input type="checkbox" id="s4-2"><label for="s4-2"><span class="role A">A</span><span class="where cs">CS</span>Appliquer le modèle aux nouveaux dépôts du flux et ajouter le score aux alertes</label></li>
+        <li><input type="checkbox" id="s4-3"><label for="s4-3"><span class="role C">C</span><span class="where dbx">DBX</span>Tableau de bord final (et page simple des alertes MongoDB)</label></li>
+        <li><input type="checkbox" id="s4-4"><label for="s4-4"><span class="role T">Tous</span>Scénario de démonstration écrit et répété, en mode rejeu</label></li>
+        <li><input type="checkbox" id="s4-5"><label for="s4-5"><span class="role T">Tous</span>Test de reproductibilité : un membre relance tout (Codespace neuf et workspace Databricks) à partir du README seul</label></li>
+      </ul>
+      <h4>Rendu (jours 3 à 5)</h4>
+      <ul class="check">
+        <li><input type="checkbox" id="s4-6"><label for="s4-6"><span class="role C">C</span>Rapport IEEE (12 pages au plus) : assembler les sections rédigées par chacun</label></li>
+        <li><input type="checkbox" id="s4-7"><label for="s4-7"><span class="role T">Tous</span>Vidéo de démonstration de 5 minutes</label></li>
+        <li><input type="checkbox" id="s4-8"><label for="s4-8"><span class="role T">Tous</span>Nettoyer le dépôt : aucun secret, aucune donnée committée ; tag <code>final</code></label></li>
+      </ul>
+      <h4>Definition of Done</h4>
+      <ul class="dod"><li>La démonstration complète passe d'une traite.</li><li>Le projet se relance sur un autre poste et un autre compte Databricks.</li><li>Rapport et vidéo rendus.</li></ul>
+    </div>
+  </details>
+</section>
+
+<section id="final" aria-labelledby="h-final">
+  <h2 id="h-final">Livrables finaux</h2>
+  <p class="muted">La soutenance a lieu 2 à 3 semaines après la fin du module : utilisez ce temps pour la répéter.</p>
+  <details class="jalon" open>
+    <summary><span class="badge">FIN<small>soutenance</small></span><span class="jt">Rendu final<span>Dépôt, rapport, vidéo, soutenance, évaluation par les pairs</span></span><span class="prog"><span class="pc">0 %</span><span class="bar"><i></i></span></span></summary>
+    <div class="jbody">
+      <ul class="check">
+        <li><input type="checkbox" id="f-1"><label for="f-1"><strong>Dépôt GitHub documenté</strong> : README (Codespace et Databricks), simulateur, DAG, notebooks Databricks exportés</label></li>
+        <li><input type="checkbox" id="f-2"><label for="f-2"><strong>Rapport</strong> de 12 pages au plus, format IEEE conférence (Overleaf), avec la <strong>déclaration d'usage de l'IA générative</strong></label></li>
+        <li><input type="checkbox" id="f-3"><label for="f-3"><strong>Vidéo</strong> de démonstration de 5 minutes</label></li>
+        <li><input type="checkbox" id="f-4"><label for="f-4"><strong>Soutenance</strong> de 15 minutes avec démo en direct ; chaque membre sait expliquer tout le code</label></li>
+        <li><input type="checkbox" id="f-5"><label for="f-5"><strong>Évaluation par les pairs</strong> envoyée par chaque étudiant</label></li>
+      </ul>
+    </div>
+  </details>
+  <h3>Plan conseillé pour le rapport IEEE</h3>
+  <ol>
+    <li>Introduction : contexte métier et question de recherche</li>
+    <li>État de l'art : prédiction de popularité (Borges et al.), fausses étoiles (He et al.)</li>
+    <li>Données : sources, volumétrie, limites mesurées en semaine 1</li>
+    <li>Architecture : Lambda hybride Codespace et Databricks, choix justifiés (partitions, fenêtres, watermark, <code>availableNow</code>)</li>
+    <li>Indicateurs et modèle : vitesse, accélération, résultats, SHAP</li>
+    <li>Qualité, sécurité, conformité : contrôles, idempotence, loi 09-08</li>
+    <li>Discussion, limites (dont le calendrier réduit), conclusion</li>
+    <li>Déclaration d'usage de l'IA générative</li>
+  </ol>
+</section>
+
+<section id="depot" aria-labelledby="h-depot">
+  <h2 id="h-depot">Structure conseillée du dépôt</h2>
+<pre>observatoire-github/
+├── README.md                 # lancement Codespace + Databricks, limites
+├── docker-compose.yml        # Kafka, MongoDB, Spark, Airflow
+├── .env.example              # GITHUB_TOKEN, DATABRICKS_HOST, DATABRICKS_TOKEN, sel
+├── docs/
+│   ├── cahier_des_charges.md
+│   ├── faisabilite_databricks.md
+│   └── interfaces/           # message_kafka.md, tables_delta.md, alertes_mongo.md
+├── ingestion/
+│   ├── download_gharchive.py # téléchargement filtré
+│   ├── producer.py           # API GitHub Events → Kafka
+│   └── replay_simulator.py   # fichiers filtrés → Kafka
+├── streaming/
+│   ├── velocity_job.py       # vitesse, accélération, alertes MongoDB
+│   └── score_stream.py       # modèle MLflow appliqué au flux
+├── databricks/               # relié au workspace par un dossier Git
+│   ├── 01_bronze.py  02_silver.py  03_gold.py
+│   ├── 04_quality_checks.py
+│   ├── 05_train_model.py     # LightGBM + MLflow + SHAP
+│   └── dashboard/            # export du tableau de bord AI/BI
+├── dags/
+│   └── github_pipeline.py
+└── report/</pre>
+</section>
+
+<section id="interfaces" aria-labelledby="h-int">
+  <h2 id="h-int">Documents d'interface</h2>
+  <p>Ils permettent de travailler en parallèle dès la semaine 1. Version 0 au J1, version figée au J3.</p>
+  <div class="grid">
+    <div class="card">
+      <h3>Message Kafka <code>github.events</code></h3>
+<pre>{
+  "id": "22249084947",
+  "type": "WatchEvent",
+  "actor_hash": "9f2c…",
+  "repo_name": "owner/repo",
+  "created_at": "2026-12-05T21:00:00Z",
+  "payload": { … },
+  "source": "live" | "replay"
+}</pre>
+      <p class="muted">Clé du message : <code>repo_name</code>. Même format que les fichiers filtrés du Volume.</p>
+    </div>
+    <div class="card">
+      <h3>Collection MongoDB <code>alertes</code></h3>
+<pre>{
+  "repo_name": "owner/repo",
+  "type": "decollage" | "suspect",
+  "fenetre_fin": ISODate(...),
+  "vitesse": 42,
+  "acceleration": 17,
+  "comptes_distincts": 39,
+  "score_modele": 0.81
+}</pre>
+    </div>
+    <div class="card">
+      <h3>Couche Gold (Unity Catalog)</h3>
+      <ul>
+        <li><code>observatoire.gold.fait_activite_horaire</code> : dépôt, heure, étoiles, forks, issues, comptes distincts, vitesse, accélération</li>
+        <li><code>observatoire.gold.dim_depot</code> : langage, topics, date de création, propriétaire</li>
+        <li><code>dim_langage</code>, <code>dim_temps</code></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="risques" aria-labelledby="h-risk">
+  <h2 id="h-risk">Risques et solutions de repli</h2>
+  <div class="scroll"><table class="tbl">
+    <tr><th>Risque</th><th>Solution de repli</th></tr>
+    <tr><td>Databricks ne peut pas télécharger GH Archive</td><td>Prévu dans l'architecture : téléchargement dans le Codespace, puis envoi dans le Volume.</td></tr>
+    <tr><td>Airflow ne peut pas lancer le job Databricks (jeton ou API indisponible)</td><td>Airflow envoie les fichiers dans le Volume ; un job Databricks planifié les traite avec Auto Loader. À justifier dans le rapport.</td></tr>
+    <tr><td>Quota de calcul Databricks atteint (usage équitable)</td><td>Réduire l'historique (moins de jours, moins de types d'événements) ; développer sur un échantillon d'une journée.</td></tr>
+    <tr><td>Le flux en direct est lent ou vide pendant la démo</td><td>Démo en mode rejeu (×100), annoncée comme telle.</td></tr>
+    <tr><td>Retard d'une semaine</td><td>Couper dans cet ordre : enrichissement des dépôts, page des alertes, SHAP. Ne jamais couper les rapports de jalon.</td></tr>
+  </table></div>
+</section>
+
+<section id="eval" aria-labelledby="h-eval">
+  <h2 id="h-eval">Rappel de l'évaluation (30 % de la note du module)</h2>
+  <div class="scroll"><table class="tbl">
+    <tr><th>Critère</th><th>Poids</th><th>Ce qui le prouve dans ce projet</th></tr>
+    <tr><td>Réalisation du pipeline</td><td>30 %</td><td>Rejeu, Kafka, Spark, MongoDB, Delta (Databricks), Airflow : tout fonctionne ensemble</td></tr>
+    <tr><td>Soutenance et démonstration</td><td>20 %</td><td>Démo en direct, chaque membre répond sur tout le code</td></tr>
+    <tr><td>Architecture et justification</td><td>15 %</td><td>Lambda hybride justifiée par les tests de faisabilité, clé de partition, watermark, <code>availableNow</code></td></tr>
+    <tr><td>Documentation et reproductibilité</td><td>15 %</td><td>README pour les deux environnements, test sur un compte neuf</td></tr>
+    <tr><td>Qualité, sécurité, conformité</td><td>10 %</td><td>Contrôles de qualité, idempotence, bots, pseudonymisation (loi 09-08), usage non commercial de Databricks Free Edition</td></tr>
+    <tr><td>Suivi de projet</td><td>10 %</td><td>Rapports J1 à J6 à temps (deux par semaine), avec tag et Definition of Done</td></tr>
+  </table></div>
+  <p class="muted">La note d'équipe est modulée individuellement : évaluation par les pairs, historique Git, question posée à chaque membre. Committez régulièrement, chacun depuis son propre compte, y compris depuis Databricks.</p>
+</section>
+
+</main>
+<footer><div>Feuille de route de l'équipe (version 4 semaines) · Projet fil rouge Big Data &amp; Applications · ENSIAS · 2026-2027</div></footer>
+
+<script>
+(function(){
+  var KEY='feuille-route-github-4s-v1', etat={};
+  try{etat=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){etat={}}
+  function sauver(){try{localStorage.setItem(KEY,JSON.stringify(etat))}catch(e){}}
+  function maj(j){
+    var b=j.querySelectorAll('ul.check input'),n=0;
+    b.forEach(function(x){if(x.checked)n++});
+    var p=b.length?Math.round(100*n/b.length):0;
+    j.querySelector('.pc').textContent=p+' % · '+n+'/'+b.length;
+    j.querySelector('.bar i').style.width=p+'%';
+  }
+  var blocs=document.querySelectorAll('.jalon');
+  blocs.forEach(function(j){
+    j.querySelectorAll('ul.check input').forEach(function(x){
+      x.checked=!!etat[x.id];
+      x.addEventListener('change',function(){etat[x.id]=x.checked;sauver();maj(j)});
+    });
+    maj(j);
+  });
+  document.getElementById('ouvrir').onclick=function(){blocs.forEach(function(j){j.open=true})};
+  document.getElementById('fermer').onclick=function(){blocs.forEach(function(j){j.open=false})};
+  document.getElementById('reset').onclick=function(){etat={};sauver();
+    document.querySelectorAll('ul.check input').forEach(function(x){x.checked=false});blocs.forEach(maj)};
+})();
+</script>
+</body>
+</html>

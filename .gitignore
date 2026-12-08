@@ -1,0 +1,32 @@
+# Secrets
+.env
+
+# Données et états d'exécution (jamais dans Git)
+data/
+checkpoints/
+logs/
+spark-warehouse/
+metastore_db/
+derby.log
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Système et éditeurs
+.DS_Store
+.vscode/
+.idea/
+
+# Overleaf / LaTeX
+*.aux
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.xdv

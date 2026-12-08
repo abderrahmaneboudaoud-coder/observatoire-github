@@ -1,0 +1,10 @@
+# Contrat n°8 : seuils des alertes. Valeurs provisoires ; calibrées par Salah en S3 (tâche 3.2).
+version: 1
+decollage:
+  vitesse_min: 20
+  acceleration_min: 0
+  fenetres_consecutives: 2
+suspect:
+  acceleration_min: 50
+  ratio_forks_max: 0.02
+  sans_autre_activite: true

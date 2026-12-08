@@ -1,0 +1,569 @@
+% ============================================================
+%  Cahier des charges -- Observatoire du marché des technologies (GitHub)
+%  Projet fil rouge Big Data & Applications -- ENSIAS 2026-2027
+%  Compilation : pdfLaTeX (Overleaf) ou XeLaTeX / LuaLaTeX
+% ============================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{lmodern}
+  \usepackage[french]{babel}
+\else
+  \usepackage{fontspec}
+  \usepackage{polyglossia}
+  \setmainlanguage{french}
+\fi
+
+\usepackage[a4paper,margin=2.3cm,headheight=14pt]{geometry}
+\usepackage[table]{xcolor}
+\usepackage{booktabs,tabularx,longtable,array}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit,backgrounds}
+\usepackage{listings}
+\usepackage{caption}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\setlength{\emergencystretch}{3em}
+
+% ---------- Couleurs ----------
+\definecolor{navy}{HTML}{1E2761}
+\definecolor{gold}{HTML}{E8B84B}
+\definecolor{teal}{HTML}{0F766E}
+\definecolor{dbx}{HTML}{D9480F}
+\definecolor{soft}{HTML}{EEF1FB}
+\definecolor{amesurer}{HTML}{C2410C}
+
+% ---------- Mise en forme ----------
+\titleformat{\section}{\Large\bfseries\color{navy}}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\large\bfseries\color{navy}}{\thesubsection}{0.8em}{}
+\setlength{\parskip}{0.45em}
+\setlength{\parindent}{0pt}
+\setlist{itemsep=2pt,topsep=4pt}
+\renewcommand{\arraystretch}{1.25}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\normalfont\small\color{navy}Cahier des charges -- Observatoire GitHub}
+\fancyhead[R]{\normalfont\small\color{navy}ENSIAS -- Big Data \& Applications}
+\fancyfoot[C]{\normalfont\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\lstset{basicstyle=\ttfamily\small,backgroundcolor=\color{soft},frame=single,
+  rulecolor=\color{soft},breaklines=true,columns=fullflexible,xleftmargin=4pt,xrightmargin=4pt,
+  literate={é}{{\'e}}1 {è}{{\`e}}1 {à}{{\`a}}1}
+
+% Valeur à compléter après les tests du jalon J1
+\newcommand{\amesurer}[1][à mesurer]{\textcolor{amesurer}{\textbf{[#1]}}}
+% Exigence
+\newcommand{\exig}[1]{\textbf{\color{navy}#1}}
+
+% Colonne à gauche, retour à la ligne
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\begin{document}
+
+% ============================================================
+% Page de garde
+% ============================================================
+\begin{titlepage}
+\centering
+{\color{navy}\rule{\linewidth}{1.2pt}}\\[0.6cm]
+{\large ÉCOLE NATIONALE SUPÉRIEURE D'INFORMATIQUE ET D'ANALYSE DES SYSTÈMES\\
+Université Mohammed V de Rabat}\\[0.4cm]
+{\normalsize Module Big Data \& Applications -- Projet fil rouge -- 2026-2027}\\[0.6cm]
+{\color{navy}\rule{\linewidth}{1.2pt}}\\[2cm]
+
+{\Huge\bfseries\color{navy} Cahier des charges}\\[0.6cm]
+{\LARGE Observatoire du marché des technologies\\[0.2cm] à partir de l'activité publique de GitHub}\\[1.2cm]
+
+{\large Détection précoce des dépôts en décollage\\ et des campagnes de fausses étoiles}\\[2cm]
+
+\begin{tabular}{ll}
+\textbf{Équipe} & BI\&A -- [Nom 1], [Nom 2], [Nom 3]\\
+\textbf{Enseignant} & Yasser El Madani El Alami\\
+\textbf{Jalon} & J1 -- Cahier des charges\\
+\textbf{Version} & 1.0 du \today\\
+\end{tabular}
+
+\vfill
+{\small Les valeurs signalées \amesurer{} sont à compléter avec les résultats des tests de faisabilité.}
+\end{titlepage}
+
+% ============================================================
+\section*{Historique des versions}
+\begin{tabularx}{\linewidth}{llY}
+\toprule
+\textbf{Version} & \textbf{Date} & \textbf{Modifications}\\
+\midrule
+0.1 & [date] & Structure et premiers éléments (jalon J0)\\
+1.0 & \today & Version livrée au jalon J1, avec les résultats des tests de faisabilité\\
+\bottomrule
+\end{tabularx}
+
+\tableofcontents
+\newpage
+
+% ============================================================
+\section{Présentation du projet}
+% ============================================================
+
+\subsection{Contexte}
+GitHub héberge l'essentiel des projets open source mondiaux. Chaque action publique (une étoile, un fork, une issue, une nouvelle version) y produit un événement horodaté. Ces événements forment un flux continu qui reflète l'intérêt des développeurs pour les technologies.
+
+Plusieurs acteurs ont besoin de lire ce signal :
+\begin{itemize}
+  \item les \textbf{recruteurs et ESN}, pour anticiper les compétences demandées ;
+  \item les \textbf{équipes techniques}, pour choisir des bibliothèques pérennes ;
+  \item les \textbf{écoles et organismes de formation}, pour adapter leurs programmes ;
+  \item les \textbf{équipes de sécurité}, pour repérer les dépôts malveillants promus artificiellement.
+\end{itemize}
+
+Le nombre d'étoiles sert couramment d'indicateur de popularité : dans l'enquête de Borges et Valente~\cite{borges2018}, 75\,\% des développeurs le jugent important pour évaluer un projet. Ce signal est pourtant faussé : He et al.~\cite{he2025} estiment à environ six millions le nombre d'étoiles suspectes entre 2019 et 2024. La plupart servent à promouvoir des dépôts malveillants de courte durée.
+
+\subsection{Problématique et question de recherche}
+Les travaux existants prédisent la popularité d'un dépôt à partir de plusieurs mois d'historique~\cite{borges2016}. Ils ne permettent pas de détecter un décollage \emph{tôt}, et ils ne tiennent pas compte des fausses étoiles.
+
+\begin{center}
+\fcolorbox{teal}{soft}{\parbox{0.9\linewidth}{\textbf{Question de recherche.} Les signaux d'activité des 48 premières heures d'un dépôt permettent-ils de distinguer un décollage authentique d'une campagne de fausses étoiles, et de prédire sa popularité à 14 jours ?}}
+\end{center}
+
+\subsection{Objectifs}
+\begin{description}[leftmargin=0pt]
+  \item[Objectifs métier.] Fournir un tableau de bord des technologies montantes, signaler en quasi temps réel les dépôts qui décollent, et isoler les dépôts dont la croissance paraît artificielle.
+  \item[Objectifs techniques.] Construire un pipeline Big Data complet : collecte en continu, rejeu de l'historique, traitement en flux, lakehouse en trois couches, orchestration et modèle prédictif.
+  \item[Objectifs de recherche.] Mesurer l'apport des indicateurs de vitesse et d'accélération par rapport au simple nombre d'étoiles, et comparer un modèle de référence à un modèle de gradient boosting.
+\end{description}
+
+% ============================================================
+\section{Périmètre}
+% ============================================================
+
+\subsection{Dans le périmètre}
+\begin{itemize}
+  \item Événements publics GitHub de six types : étoiles (\texttt{WatchEvent}), forks (\texttt{ForkEvent}), créations (\texttt{CreateEvent}), issues (\texttt{IssuesEvent}), pull requests (\texttt{PullRequestEvent}) et versions (\texttt{ReleaseEvent}).
+  \item Un historique de 16 à 20 jours tiré de GH Archive, et le flux en direct de l'API GitHub Events.
+  \item Les indicateurs de vitesse, d'accélération et de diversité des comptes, par dépôt et par heure.
+  \item Un modèle de classification de la popularité à 14 jours, et des règles d'alerte.
+  \item Un tableau de bord analytique et une collection d'alertes.
+\end{itemize}
+
+\subsection{Hors périmètre}
+\begin{itemize}
+  \item Le contenu du code des dépôts (aucune analyse de code source).
+  \item Le profilage d'utilisateurs individuels : les comptes sont pseudonymisés et seuls des agrégats sont publiés.
+  \item La détection formelle de malwares ; seul un signal de croissance suspecte est produit.
+  \item Les dépôts privés et toute donnée non publique.
+\end{itemize}
+
+\subsection{Hypothèses et contraintes de cadrage}
+\begin{itemize}
+  \item \textbf{Durée} : 4 semaines de développement ; les sept jalons J0 à J6 sont regroupés par deux.
+  \item \textbf{Horizon de la cible} : ramené de 30 à 14 jours pour limiter le volume d'historique.
+  \item \textbf{Coût} : uniquement des services gratuits (GitHub Codespaces, Databricks Free Edition, comptes et jetons gratuits).
+  \item \textbf{Équipe} : 3 étudiants.
+\end{itemize}
+
+% ============================================================
+\section{Utilisateurs et questions métier}
+% ============================================================
+
+\subsection{Utilisateurs cibles}
+\begin{tabularx}{\linewidth}{L{3.6cm}Y}
+\toprule
+\textbf{Utilisateur} & \textbf{Besoin}\\
+\midrule
+Responsable recrutement ou ESN & Savoir quels langages et quels frameworks gagnent en popularité, semaine après semaine\\
+Responsable technique & Évaluer si une bibliothèque récente a une dynamique durable ou un pic passager\\
+Analyste sécurité & Être alerté des dépôts dont la croissance est anormalement rapide et peu diversifiée\\
+Enseignant (évaluateur) & Vérifier le fonctionnement de bout en bout et la justification des choix\\
+\bottomrule
+\end{tabularx}
+
+\subsection{Questions métier}
+\begin{enumerate}[label=\textbf{QM\arabic*.}]
+  \item Quels langages et quels sujets (\emph{topics}) gagnent le plus d'étoiles et de forks cette semaine, en valeur absolue et en progression ?
+  \item Quels dépôts récents sont en train de décoller (vitesse élevée et accélération positive) ?
+  \item Quels dépôts présentent une croissance suspecte (pic brutal, peu de comptes distincts, comptes récents) ?
+  \item Parmi les dépôts créés récemment, lesquels seront dans le haut du classement à 14 jours ?
+  \item Quelle part de l'activité provient de robots (bots, intégration continue) ?
+\end{enumerate}
+
+\subsection{Indicateurs}
+\begin{longtable}{L{3.2cm}L{6.4cm}L{2.4cm}L{2.4cm}}
+\toprule
+\textbf{Indicateur} & \textbf{Définition} & \textbf{Grain} & \textbf{Question}\\
+\midrule
+\endhead
+Vitesse $v(t)$ & Nombre d'étoiles (ou de forks) reçues pendant la fenêtre $t$ & dépôt, heure & QM2\\
+Vitesse lissée & Moyenne mobile de $v$ sur 3 fenêtres & dépôt, heure & QM2\\
+Accélération $a(t)$ & $a(t) = \bar v(t) - \bar v(t-1)$, calculée sur la vitesse lissée & dépôt, heure & QM2, QM3\\
+Vitesse relative & $v(t)$ rapportée au cumul d'étoiles du dépôt & dépôt, heure & QM2\\
+Diversité & Nombre de comptes distincts derrière les étoiles de la fenêtre & dépôt, heure & QM3\\
+Ratio forks / étoiles & Forks cumulés divisés par étoiles cumulées & dépôt & QM3, QM4\\
+Progression d'un langage & Étoiles de la semaine comparées à la semaine précédente & langage, semaine & QM1\\
+Part des robots & Événements émis par des comptes de robots sur le total & jour & QM5\\
+Score de décollage & Probabilité donnée par le modèle d'être dans le haut du classement à 14 jours & dépôt & QM4\\
+\bottomrule
+\end{longtable}
+
+% ============================================================
+\section{Sources de données}
+% ============================================================
+Le projet respecte la règle des trois sources du module : un flux en direct, un historique volumineux et un simulateur de rejeu.
+
+\subsection{Description des sources}
+\begin{longtable}{L{2.6cm}L{4.1cm}L{4.1cm}L{3.6cm}}
+\toprule
+ & \textbf{API GitHub Events} & \textbf{GH Archive} & \textbf{API GitHub Repos}\\
+\midrule
+\endhead
+Rôle & Flux en direct & Historique et rejeu & Enrichissement des dépôts\\
+Accès & \texttt{GET} \nolinkurl{api.github.com/events} & \nolinkurl{data.gharchive.org/AAAA-MM-JJ-H.json.gz} & \texttt{GET} \nolinkurl{api.github.com/repos/{owner}/{repo}}\\
+Format & JSON, 100 événements par page au plus & JSON compressé, un fichier par heure, même schéma que l'API & JSON\\
+Authentification & Jeton personnel gratuit & Aucune & Même jeton\\
+Quotas & 60 requêtes par heure sans jeton, 5\,000 avec jeton~\cite{ghratelimit} & Aucun & Partagés avec l'API Events\\
+Historique & 300 événements au plus, des 30 derniers jours & Depuis le 12 février 2011 & --\\
+Licence & Conditions d'utilisation de GitHub & CC-BY 4.0, attribution obligatoire~\cite{gharchive} & Conditions d'utilisation de GitHub\\
+Limite principale & Pas conçue pour le temps réel : latence de 30\,s à 6\,h selon GitHub~\cite{ghevents} ; échantillon de l'activité & Volume élevé : environ 100 à 150\,Mo compressés par heure & Consomme le quota ; cache nécessaire\\
+\bottomrule
+\end{longtable}
+
+\subsection{Simulateur de rejeu}
+Le simulateur relit les fichiers GH Archive filtrés, trie les événements par date de création (\texttt{created\_at}) et les republie dans Kafka à un débit réglable ($\times$1, $\times$10, $\times$100). Comme les fichiers ont le même schéma que l'API, le reste de la chaîne traite indifféremment les deux sources. Le simulateur sert de source de secours et de source pour la démonstration.
+
+\subsection{Résultats des tests de faisabilité (J1)}
+\begin{tabularx}{\linewidth}{Y L{4.2cm}}
+\toprule
+\textbf{Mesure} & \textbf{Résultat}\\
+\midrule
+Latence de l'API Events : médiane / 95\textsuperscript{e} centile & \amesurer\\
+Événements reçus par minute (flux en direct) & \amesurer\\
+Requêtes consommées par heure (avec ETag) & \amesurer\\
+Taux d'échantillonnage (flux en direct / GH Archive, même heure) & \amesurer\\
+Taille d'une journée GH Archive, compressée / décompressée & \amesurer\\
+Taille d'une journée après filtrage des six types utiles & \amesurer\\
+Databricks peut joindre \texttt{api.github.com} (oui / non) & \amesurer\\
+Databricks peut joindre \texttt{data.gharchive.org} (oui / non) & \amesurer\\
+Envoi d'un fichier du Codespace vers un Volume Databricks & \amesurer\\
+\bottomrule
+\end{tabularx}
+
+\subsection{Volumétrie estimée}
+\begin{itemize}
+  \item \textbf{Brut} : 100 à 150\,Mo compressés par heure, soit 2,4 à 3,6\,Go par jour, soit 40 à 70\,Go compressés pour 16 à 20 jours.
+  \item \textbf{Après filtrage} : seuls six types d'événements sont conservés, ce qui réduit fortement le volume. Taux de réduction : \amesurer. Volume filtré total : \amesurer.
+  \item \textbf{Flux en direct} : \amesurer{} événements par minute, soit \amesurer{} par jour.
+\end{itemize}
+Le filtrage a lieu dès le téléchargement, avant l'envoi dans Databricks, pour rester dans les quotas de l'offre gratuite.
+
+% ============================================================
+\section{Exigences fonctionnelles}
+% ============================================================
+\begin{longtable}{L{1.4cm}L{9.6cm}L{1.6cm}L{1.6cm}}
+\toprule
+\textbf{Id} & \textbf{Exigence} & \textbf{Priorité} & \textbf{Jalon}\\
+\midrule
+\endhead
+\exig{EF-01} & Collecter en continu les événements publics de l'API GitHub Events, en respectant l'ETag et l'intervalle d'interrogation, et les publier dans Kafka & Haute & J3\\
+\exig{EF-02} & Rejouer l'historique GH Archive dans Kafka, au même format et à débit réglable & Haute & J3\\
+\exig{EF-03} & Télécharger GH Archive par heure, filtrer les six types utiles et déposer les fichiers dans un Volume Databricks & Haute & J2\\
+\exig{EF-04} & Construire les couches Bronze (brut), Silver (nettoyé, dédoublonné, pseudonymisé) et Gold (modèle en étoile) en Delta Lake & Haute & J2, J4\\
+\exig{EF-05} & Calculer en flux la vitesse par dépôt (fenêtre glissante d'une heure, pas de 15 minutes) & Haute & J4\\
+\exig{EF-06} & Calculer en flux l'accélération par comparaison avec la fenêtre précédente & Haute & J4\\
+\exig{EF-07} & Écrire dans MongoDB des alertes « décollage » et « suspect » selon des règles paramétrables & Haute & J4\\
+\exig{EF-08} & Enrichir les dépôts signalés avec l'API Repos (langage, sujets, date de création), avec cache & Moyenne & J4\\
+\exig{EF-09} & Entraîner un modèle de classification de la popularité à 14 jours et le suivre dans MLflow & Haute & J5\\
+\exig{EF-10} & Appliquer le modèle aux nouveaux dépôts du flux et ajouter le score aux alertes & Moyenne & J6\\
+\exig{EF-11} & Orchestrer avec Airflow : téléchargement, envoi, lancement du traitement Databricks, contrôles de qualité & Haute & J5\\
+\exig{EF-12} & Proposer un tableau de bord répondant aux questions QM1 à QM5 & Haute & J5, J6\\
+\bottomrule
+\end{longtable}
+
+% ============================================================
+\section{Exigences non fonctionnelles}
+% ============================================================
+\begin{longtable}{L{1.6cm}L{2.8cm}L{10cm}}
+\toprule
+\textbf{Id} & \textbf{Catégorie} & \textbf{Exigence}\\
+\midrule
+\endhead
+\exig{ENF-01} & Délai & En mode rejeu, une alerte est écrite moins d'une minute après la fin de la fenêtre concernée. En mode direct, le délai dépend de la latence de l'API, mesurée et documentée.\\
+\exig{ENF-02} & Idempotence & Relancer le traitement d'une même heure ne crée aucun doublon (dédoublonnage par identifiant d'événement, écritures \texttt{MERGE}).\\
+\exig{ENF-03} & Reproductibilité & Le projet se relance sur un Codespace neuf et un autre compte Databricks en suivant uniquement le README.\\
+\exig{ENF-04} & Sécurité & Aucun secret dans le dépôt : jetons dans \texttt{.env}, dans les secrets Codespaces ou dans les secrets Databricks.\\
+\exig{ENF-05} & Confidentialité & Aucun identifiant de compte en clair après la couche Bronze ni dans Kafka ; hachage avec sel.\\
+\exig{ENF-06} & Évolutivité & Topic Kafka partitionné par dépôt ; tables Delta partitionnées par date.\\
+\exig{ENF-07} & Qualité & Contrôles automatiques à chaque exécution ; un contrôle en échec bloque la suite du traitement.\\
+\exig{ENF-08} & Coût & Uniquement des offres gratuites ; respect des quotas de Databricks Free Edition et de GitHub.\\
+\exig{ENF-09} & Traçabilité & Tout le code est versionné ; chaque jalon porte un tag Git ; les expériences ML sont enregistrées dans MLflow.\\
+\bottomrule
+\end{longtable}
+
+% ============================================================
+\section{Architecture cible}
+% ============================================================
+
+\subsection{Contraintes de Databricks Free Edition}
+D'après la documentation de Databricks~\cite{dbxfree,dbxserverless} :
+\begin{itemize}
+  \item seul le calcul serverless est disponible, avec une taille et un usage limités ;
+  \item l'accès Internet sortant est limité à une liste de domaines de confiance ;
+  \item en serverless, Structured Streaming n'accepte que le déclencheur \texttt{availableNow} (et \texttt{once}, déconseillé) : pas de streaming continu ;
+  \item 5 tâches de job simultanées au plus, un seul SQL warehouse de taille 2X-Small ;
+  \item Python et SQL uniquement ; usage non commercial.
+\end{itemize}
+
+\subsection{Choix d'une architecture Lambda hybride}
+Pour respecter ces contraintes, la chaîne est répartie en deux couches :
+\begin{itemize}
+  \item une \textbf{couche vitesse}, dans le Codespace (Docker) : producteur, simulateur, Kafka, Spark Structured Streaming et MongoDB, comme dans les labs du module ;
+  \item une \textbf{couche lots}, dans Databricks : lakehouse Delta, modèle de données en étoile, apprentissage automatique avec MLflow et tableau de bord AI/BI.
+\end{itemize}
+Airflow, dans le Codespace, orchestre le passage de l'une à l'autre. Une architecture Kappa (tout en flux) a été écartée, car Databricks Free Edition ne permet pas de streaming continu et le volume d'historique impose un traitement par lots.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[
+  node distance=0.55cm,
+  box/.style={draw=navy,fill=white,rounded corners=3pt,minimum width=5.2cm,minimum height=0.75cm,align=center,font=\small},
+  arr/.style={-{Stealth[length=2.2mm]},thick,color=navy!80}]
+  % Couche vitesse
+  \node[box] (src) {API GitHub Events \textit{ou} simulateur};
+  \node[box,below=of src] (prod) {Producteur Python};
+  \node[box,below=of prod] (kafka) {Kafka -- topic \texttt{github.events}};
+  \node[box,below=of kafka] (spark) {Spark Structured Streaming\\vitesse, accélération};
+  \node[box,below=of spark] (mongo) {MongoDB -- alertes};
+  \draw[arr] (src)--(prod); \draw[arr] (prod)--(kafka); \draw[arr] (kafka)--(spark); \draw[arr] (spark)--(mongo);
+  % Couche lots
+  \node[box,right=2.2cm of src] (gha) {GH Archive (fichiers horaires)};
+  \node[box,below=of gha] (vol) {Volume Unity Catalog\\fichiers filtrés};
+  \node[box,below=of vol] (bsg) {Delta : Bronze $\rightarrow$ Silver $\rightarrow$ Gold};
+  \node[box,below=of bsg] (ml) {LightGBM + MLflow};
+  \node[box,below=of ml] (dash) {Tableau de bord AI/BI};
+  \draw[arr] (gha)--node[right,font=\scriptsize]{Airflow}(vol); \draw[arr] (vol)--(bsg); \draw[arr] (bsg)--(ml); \draw[arr] (ml)--(dash);
+  \draw[arr,dashed] (ml.west)--node[above,font=\scriptsize]{modèle}(spark.east);
+  \draw[arr,dashed] (gha.west)--node[above,font=\scriptsize]{rejeu}(src.east);
+  % Zones
+  \begin{scope}[on background layer]
+    \node[draw=navy,fill=navy!6,rounded corners=6pt,inner sep=9pt,fit=(src)(mongo),label={[font=\small\bfseries,color=navy]above:Codespace -- couche vitesse}] {};
+    \node[draw=dbx,fill=dbx!6,rounded corners=6pt,inner sep=9pt,fit=(gha)(dash),label={[font=\small\bfseries,color=dbx]above:Databricks -- couche lots}] {};
+  \end{scope}
+\end{tikzpicture}
+\caption{Architecture cible : couche vitesse dans le Codespace, couche lots dans Databricks, orchestration par Airflow.}
+\end{figure}
+
+\subsection{Choix techniques justifiés}
+\begin{tabularx}{\linewidth}{L{3.6cm}Y}
+\toprule
+\textbf{Choix} & \textbf{Justification}\\
+\midrule
+Clé de partition Kafka = nom du dépôt & Tous les événements d'un dépôt arrivent dans l'ordre, dans la même partition, ce qui simplifie les calculs par dépôt.\\
+Nombre de partitions & \amesurer[à fixer selon le débit mesuré] ; dimensionné pour le débit maximal du rejeu ($\times$100).\\
+Fenêtre d'une heure, pas de 15 minutes & Compromis entre réactivité de l'alerte et stabilité de la vitesse.\\
+Watermark & \amesurer[à fixer d'après la latence mesurée] ; absorbe les événements en retard de l'API.\\
+Accélération dans \texttt{foreachBatch} & Comparer deux fenêtres successives est simple dans un micro-lot, avec la vitesse précédente stockée dans MongoDB.\\
+Auto Loader en \texttt{availableNow} & Seul déclencheur de streaming autorisé en serverless ; ne traite que les nouveaux fichiers du Volume.\\
+Modèle en étoile en couche Gold & Format adapté à l'analyse décisionnelle et au tableau de bord.\\
+\bottomrule
+\end{tabularx}
+
+% ============================================================
+\section{Modèle de données et interfaces}
+% ============================================================
+Ces documents d'interface permettent aux trois membres de travailler en parallèle. Ils sont figés au jalon J3.
+
+\subsection{Message Kafka \texttt{github.events}}
+Clé du message : \texttt{repo\_name}. Le même format est utilisé par le producteur et par le simulateur.
+\par\noindent\begin{minipage}{\linewidth}
+\begin{lstlisting}
+{
+  "id":         "22249084947",
+  "type":       "WatchEvent",
+  "actor_hash": "9f2c...",            // identifiant pseudonymisé
+  "repo_name":  "owner/repo",
+  "created_at": "2026-12-05T21:00:00Z",
+  "payload":    { ... },
+  "source":     "live"                // ou "replay"
+}
+\end{lstlisting}
+\end{minipage}
+
+\subsection{Collection MongoDB \texttt{alertes}}
+\par\noindent\begin{minipage}{\linewidth}
+\begin{lstlisting}
+{
+  "repo_name":         "owner/repo",
+  "type":              "decollage",   // ou "suspect"
+  "fenetre_fin":       ISODate("2026-12-05T22:00:00Z"),
+  "vitesse":           42,
+  "acceleration":      17,
+  "comptes_distincts": 39,
+  "score_modele":      0.81
+}
+\end{lstlisting}
+\end{minipage}
+
+\subsection{Couche Gold (modèle en étoile)}
+\begin{tabularx}{\linewidth}{L{4.6cm}Y}
+\toprule
+\textbf{Table} & \textbf{Contenu}\\
+\midrule
+\texttt{fait\_activite\_horaire} & dépôt, heure, étoiles, forks, issues, pull requests, comptes distincts, vitesse, vitesse lissée, accélération\\
+\texttt{dim\_depot} & nom, langage principal, sujets, date de création, type de propriétaire (organisation ou compte)\\
+\texttt{dim\_langage} & langage, famille\\
+\texttt{dim\_temps} & heure, jour, semaine, jour de la semaine\\
+\bottomrule
+\end{tabularx}
+
+% ============================================================
+\section{Modèle d'apprentissage automatique}
+% ============================================================
+\begin{description}[leftmargin=0pt]
+  \item[Population.] Dépôts créés pendant la période d'étude et ayant reçu au moins une étoile dans leurs 48 premières heures.
+  \item[Cible.] Le dépôt fait-il partie des \amesurer[X]\,\% de dépôts les plus étoilés, 14 jours après sa création ? (classification binaire)
+  \item[Variables.] Calculées uniquement sur les 48 premières heures : vitesse moyenne et maximale, accélération maximale, nombre d'heures d'accélération positive, comptes distincts, ratio étoiles / comptes, forks, issues, présence d'une version, langage, type de propriétaire, heure de création.
+  \item[Modèles.] Une règle de référence (« plus de $N$ étoiles en 48 heures »), puis LightGBM.
+  \item[Validation.] Découpage temporel (entraînement sur les premiers jours, test sur les derniers) pour éviter toute fuite d'information.
+  \item[Métriques.] Précision, rappel, F1 et aire sous la courbe ROC ; comparaison avec la règle de référence.
+  \item[Interprétation.] Valeurs SHAP, pour savoir si la vitesse et l'accélération apportent une information au-delà du nombre d'étoiles.
+  \item[Fausses étoiles.] Les dépôts marqués « suspects » (pic brutal, faible diversité, comptes récents) sont analysés à part, et leur effet sur le modèle est mesuré.
+\end{description}
+
+% ============================================================
+\section{Qualité des données}
+% ============================================================
+\begin{tabularx}{\linewidth}{L{4cm}Y}
+\toprule
+\textbf{Contrôle} & \textbf{Règle}\\
+\midrule
+Complétude & Chaque heure attendue a un fichier ; le nombre d'événements est dans une fourchette normale (\amesurer[fourchette]).\\
+Unicité & Aucun identifiant d'événement en double dans Silver.\\
+Validité & Types d'événements connus, dates valides, nom de dépôt au format \texttt{owner/repo}.\\
+Robots & Les comptes de robots (suffixe \texttt{[bot]}, robots connus) sont marqués et exclus des indicateurs.\\
+Confidentialité & Aucun identifiant de compte en clair après Bronze.\\
+Cohérence & Le cumul d'étoiles d'un dépôt ne diminue pas d'une heure à l'autre dans Gold.\\
+\bottomrule
+\end{tabularx}
+
+% ============================================================
+\section{Contraintes légales et éthiques}
+% ============================================================
+\begin{itemize}
+  \item \textbf{Conditions d'utilisation de GitHub} : respect des quotas et des en-têtes d'interrogation ; aucune tentative de contourner les limites ; un jeton par membre.
+  \item \textbf{Licence de GH Archive} : CC-BY 4.0 ; la source est citée dans le dépôt, le rapport et le tableau de bord.
+  \item \textbf{Loi 09-08} (protection des données personnelles au Maroc) : les identifiants de comptes sont des données personnelles. Mesures prévues :
+  \begin{itemize}
+    \item \emph{minimisation} : seuls les champs utiles sont conservés ;
+    \item \emph{pseudonymisation} par hachage avec sel secret, dès l'ingestion ;
+    \item \emph{finalité} : les comptes ne servent qu'à compter des contributeurs distincts, sans profilage individuel ;
+    \item \emph{conservation} : les données brutes sont supprimées à la fin du projet.
+  \end{itemize}
+  \item \textbf{Databricks Free Edition} : usage non commercial, conforme au cadre pédagogique.
+  \item \textbf{Éthique} : un dépôt signalé « suspect » ne constitue pas une accusation ; le tableau de bord présente un signal statistique, pas un jugement.
+\end{itemize}
+
+% ============================================================
+\section{Organisation}
+% ============================================================
+
+\subsection{Équipe et rôles}
+\begin{tabularx}{\linewidth}{L{3.2cm}L{2.4cm}Y}
+\toprule
+\textbf{Rôle} & \textbf{Membre} & \textbf{Responsabilités}\\
+\midrule
+A -- Temps réel & [Nom 1] & Docker Compose, producteur, simulateur, Kafka, Spark Structured Streaming, alertes MongoDB, application du modèle au flux\\
+B -- Lakehouse et orchestration & [Nom 2] & Téléchargement filtré, Volume, Bronze, Silver, Gold, pseudonymisation, DAG Airflow, contrôles de qualité\\
+C -- Analytics et restitution & [Nom 3] & Indicateurs, jeu d'entraînement, modèles et MLflow, tableau de bord, coordination du rapport et de la vidéo\\
+\bottomrule
+\end{tabularx}
+
+\subsection{Méthode et outils}
+\begin{itemize}
+  \item Méthode Data Driven Scrum, suivie dans un tableau GitHub Projects lié au dépôt ; l'enseignant y est invité.
+  \item Un rapport de jalon et un tag Git (\texttt{J0} à \texttt{J6}) à chaque jalon.
+  \item Outils : GitHub et Codespaces, Docker, Kafka, Spark, MongoDB, Airflow, Databricks Free Edition (Delta Lake, MLflow, AI/BI), Overleaf.
+\end{itemize}
+
+\subsection{Planning}
+\begin{tabularx}{\linewidth}{L{1.6cm}L{2.6cm}Y}
+\toprule
+\textbf{Semaine} & \textbf{Jalons} & \textbf{Contenu}\\
+\midrule
+1 & J0 + J1 & Équipe et sujet validés ; comptes créés ; tests de faisabilité ; cahier des charges\\
+2 & J2 + J3 & Bronze et Silver dans Databricks ; producteur et simulateur dans Kafka\\
+3 & J4 + J5 & Alertes MongoDB ; Gold et modèle ; DAG Airflow et contrôles de qualité\\
+4 & J6 + rendu & Intégration de bout en bout ; tableau de bord final ; rapport et vidéo\\
+\bottomrule
+\end{tabularx}
+
+\subsection{Livrables}
+\begin{itemize}
+  \item Dépôt GitHub documenté (README, simulateur, DAG, notebooks).
+  \item Rapport de 12 pages au plus au format IEEE conférence, avec la déclaration d'usage de l'IA générative.
+  \item Vidéo de démonstration de 5 minutes et soutenance de 15 minutes.
+  \item Rapports de jalon J1 à J6 et évaluation par les pairs.
+\end{itemize}
+
+% ============================================================
+\section{Risques}
+% ============================================================
+\begin{longtable}{L{4.4cm}L{1.5cm}L{8.6cm}}
+\toprule
+\textbf{Risque} & \textbf{Impact} & \textbf{Mesure prévue}\\
+\midrule
+\endhead
+Databricks ne peut pas joindre GitHub ou GH Archive & Moyen & Prévu dans l'architecture : téléchargement dans le Codespace et envoi dans le Volume.\\
+Airflow ne peut pas lancer le job Databricks & Moyen & Job Databricks planifié qui traite les nouveaux fichiers du Volume (Auto Loader).\\
+Quota de calcul Databricks atteint & Élevé & Filtrage dès le téléchargement ; développement sur une seule journée ; historique réduit si nécessaire.\\
+Latence ou faible débit de l'API & Moyen & Mesure au J1 ; watermark adapté ; démonstration en mode rejeu.\\
+Calendrier de 4 semaines & Élevé & Périmètre réduit ; ordre de coupe défini : enrichissement, puis page des alertes, puis SHAP. Les rapports de jalon ne sont jamais supprimés.\\
+Données d'entraînement déséquilibrées & Moyen & Seuil de la cible ajusté ; métriques adaptées (rappel, F1) ; pondération des classes.\\
+\bottomrule
+\end{longtable}
+
+% ============================================================
+\section{Critères d'acceptation}
+% ============================================================
+Le projet est considéré comme terminé lorsque :
+\begin{enumerate}
+  \item la chaîne complète fonctionne en mode rejeu : simulateur, Kafka, Spark, MongoDB, Delta, Airflow et tableau de bord ;
+  \item des alertes « décollage » et « suspect » apparaissent dans MongoDB ;
+  \item le modèle est comparé à la règle de référence, et ses résultats sont enregistrés dans MLflow ;
+  \item le tableau de bord répond aux questions QM1 à QM5 ;
+  \item le projet est relancé avec succès par un membre, à partir du README seul ;
+  \item aucun secret ni aucun identifiant en clair ne figure dans le dépôt ou dans les couches Silver et Gold.
+\end{enumerate}
+
+% ============================================================
+\begin{thebibliography}{9}
+\bibitem{borges2016} H. Borges, A. Hora, M. T. Valente, « Predicting the Popularity of GitHub Repositories », \emph{PROMISE 2016}. arXiv:1607.04342.
+\bibitem{borges2018} H. Borges, M. T. Valente, « What's in a GitHub Star? Understanding Repository Starring Practices in a Social Coding Platform », \emph{Journal of Systems and Software}, 2018. arXiv:1811.07643.
+\bibitem{he2025} H. He, H. Yang, P. Burckhardt, A. Kapravelos, B. Vasilescu, C. Kästner, « Six Million (Suspected) Fake Stars in GitHub: A Growing Spiral of Popularity Contests, Spams, and Malware », arXiv:2412.13459, 2024--2025.
+\bibitem{gharchive} I. Grigorik, \emph{GH Archive}, \url{https://www.gharchive.org/}.
+\bibitem{ghevents} GitHub, \emph{REST API endpoints for events}, \url{https://docs.github.com/en/rest/activity/events}.
+\bibitem{ghratelimit} GitHub, \emph{Rate limits for the REST API}, \url{https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api}.
+\bibitem{dbxfree} Databricks, \emph{Databricks Free Edition limitations}, \url{https://docs.databricks.com/aws/en/getting-started/free-edition-limitations}.
+\bibitem{dbxserverless} Databricks, \emph{Serverless compute limitations}, \url{https://docs.databricks.com/aws/en/compute/serverless/limitations}.
+\end{thebibliography}
+
+% ============================================================
+\appendix
+\section{Glossaire}
+\begin{description}[leftmargin=0pt]
+  \item[Étoile (\emph{star}).] Marque d'intérêt d'un utilisateur pour un dépôt ; événement \texttt{WatchEvent}.
+  \item[Fork.] Copie d'un dépôt par un autre utilisateur, en vue de le réutiliser ou de le modifier.
+  \item[Fausse étoile.] Étoile achetée ou échangée pour gonfler artificiellement la popularité d'un dépôt.
+  \item[Vitesse, accélération.] Dérivées première et seconde du nombre cumulé d'étoiles dans le temps.
+  \item[Watermark.] Délai pendant lequel Spark attend les événements en retard avant de clore une fenêtre.
+  \item[Bronze, Silver, Gold.] Couches du lakehouse : données brutes, nettoyées, puis modélisées pour l'analyse.
+  \item[Architecture Lambda.] Architecture combinant une couche de traitement en flux et une couche de traitement par lots.
+\end{description}
+
+\end{document}

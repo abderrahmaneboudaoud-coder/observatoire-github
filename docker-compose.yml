@@ -1,0 +1,5 @@
+# Propriétaire : Selimane (Guide_Selimane, tâche 2.1)
+# Abderrahmane ajoute le service Airflow en semaine 3 (Guide_Abderrahmane, tâche 3.5).
+#
+# À écrire : services kafka (apache/kafka, mode KRaft) et mongo (mongo:7).
+services: {}

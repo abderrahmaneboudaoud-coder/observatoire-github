@@ -1,0 +1,12 @@
+requests==2.32.*
+python-dotenv==1.0.*
+pyyaml==6.0.*
+confluent-kafka==2.6.*
+pymongo==4.10.*
+pyspark==3.5.3
+pandas==2.2.*
+numpy<2.1
+lightgbm==4.5.*
+streamlit==1.40.*
+pytest==8.*
+databricks-sdk==0.*
