@@ -1,7 +1,7 @@
-# Contrat n°4 : période d'étude. À FIGER ENSEMBLE en S1 (les dates ci-dessous sont un exemple).
-# Vérifier que fin_creation + 14 jours <= fin.
-debut: "2026-11-01T00:00:00Z"
-fin:   "2026-11-20T23:00:00Z"
+# Contrat n°4 : période d'étude (voir docs/faisabilite_gharchive.md)
+# Avant le changement de l'API Events d'octobre 2025 : données GH Archive complètes.
+debut: "2025-08-04T00:00:00Z"
+fin:   "2025-08-23T23:00:00Z"
 fenetre_obs_h: 48
 horizon_jours: 14
-fin_creation: "2026-11-05T23:00:00Z"
+fin_creation: "2025-08-08T23:00:00Z"   # + 14 jours = 22 août, dans la période
