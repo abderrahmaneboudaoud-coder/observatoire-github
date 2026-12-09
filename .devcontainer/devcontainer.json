@@ -3,9 +3,10 @@
   "image": "mcr.microsoft.com/devcontainers/python:3.11",
   "features": {
     "ghcr.io/devcontainers/features/java:1": { "version": "17" },
-    "ghcr.io/devcontainers/features/docker-in-docker:2": {}
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {},
+    "ghcr.io/devcontainers/features/github-cli:1": {}
   },
-  "hostRequirements": { "cpus": 4, "memory": "16gb" },
+  "hostRequirements": { "cpus": 2, "memory": "8gb" },
   "containerEnv": { "TZ": "UTC" },
   "postCreateCommand": "pip install -r requirements.txt",
   "forwardPorts": [8080, 8501]
