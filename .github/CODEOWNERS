@@ -1,18 +1,18 @@
-# Remplacer @selimane-gh, @abderrahmane-gh et @salah-gh par les vrais noms d'utilisateur GitHub.
+# Remplacer @CoderSELIMANE, @abderrahmane-gh et @salah-abbassi par les vrais noms d'utilisateur GitHub.
 # Le propriétaire d'un fichier est demandé automatiquement en relecture.
 
-*                                  @selimane-gh @abderrahmane-gh @salah-gh
+*                                  @CoderSELIMANE @abderrahmane-gh @salah-abbassi
 
 # Code partagé et configuration : relu par les trois
-/common/                           @selimane-gh @abderrahmane-gh @salah-gh
-/config/                           @selimane-gh @abderrahmane-gh @salah-gh
+/common/                           @CoderSELIMANE @abderrahmane-gh @salah-abbassi
+/config/                           @CoderSELIMANE @abderrahmane-gh @salah-abbassi
 
 # A : Temps réel (Selimane)
-/ingestion/producer.py             @selimane-gh
-/ingestion/replay_simulator.py     @selimane-gh
-/streaming/                        @selimane-gh
-/dashboard/                        @selimane-gh
-/docker-compose.yml                @selimane-gh @abderrahmane-gh
+/ingestion/producer.py             @CoderSELIMANE
+/ingestion/replay_simulator.py     @CoderSELIMANE
+/streaming/                        @CoderSELIMANE
+/dashboard/                        @CoderSELIMANE
+/docker-compose.yml                @CoderSELIMANE @abderrahmane-gh
 
 # B : Lakehouse et orchestration (Abderrahmane)
 /ingestion/download_gharchive.py   @abderrahmane-gh
@@ -25,11 +25,11 @@
 /dags/                             @abderrahmane-gh
 
 # C : Analytics et restitution (Salah)
-/databricks/_config.py             @salah-gh
-/databricks/00_setup.py            @salah-gh
-/databricks/05_features.py         @salah-gh
-/databricks/06_train_model.py      @salah-gh
-/databricks/07_export_model.py     @salah-gh
-/databricks/99_faisabilite.py      @salah-gh
-/models/                           @salah-gh
-/report/                           @salah-gh
+/databricks/_config.py             @salah-abbassi
+/databricks/00_setup.py            @salah-abbassi
+/databricks/05_features.py         @salah-abbassi
+/databricks/06_train_model.py      @salah-abbassi
+/databricks/07_export_model.py     @salah-abbassi
+/databricks/99_faisabilite.py      @salah-abbassi
+/models/                           @salah-abbassi
+/report/                           @salah-abbassi
