@@ -25,3 +25,21 @@ Période d'étude : **du 2025-08-04 au 2025-08-23** (20 jours, avant les premier
 - Historique complet et volumineux, adapté à la question de recherche.
 - Le flux en direct (API actuelle) reste un échantillon : la démo se fait en mode rejeu,
   et les scores en direct sont sous-estimés (limite à documenter dans le rapport).
+
+## Mesure d'une journée complète de la période retenue (5 août 2025)
+
+| Journée complète | 2025-08-05 | 2026-11-03 | Rapport |
+|---|---|---|---|
+| Événements | 3 753 576 | 105 654 | × 36 |
+| Étoiles (WatchEvent) | 136 260 | 6 202 | × 22 |
+| Forks (ForkEvent) | 32 320 | 1 158 | × 28 |
+| Taille compressée | 2,0 Go | 97 Mo | × 21 |
+| Taille décompressée | 14,7 Go | 461 Mo | × 32 |
+
+Détail par type : mesure_gharchive_2025-08-05.md.
+
+## Volumétrie estimée de la période (20 jours)
+
+- À télécharger : environ 40 Go compressés (300 Go décompressés), filtrés à la volée.
+- Après filtrage (contrat n°1) : environ 12 % des événements, soit environ 9 millions d'événements
+  et environ 1 Go de fichiers filtrés (estimation ; mesure exacte avec `--normalize` quand normalize sera fusionné).
