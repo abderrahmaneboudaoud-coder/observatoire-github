@@ -43,3 +43,7 @@ Détail par type : mesure_gharchive_2025-08-05.md.
 - À télécharger : environ 40 Go compressés (300 Go décompressés), filtrés à la volée.
 - Après filtrage (contrat n°1) : environ 12 % des événements, soit environ 9 millions d'événements
   et environ 1 Go de fichiers filtrés (estimation ; mesure exacte avec `--normalize` quand normalize sera fusionné).
+
+## Disponibilité de la période
+
+Les 480 fichiers horaires du 4 au 23 août 2025 sont tous disponibles sur GH Archive (vérifié le 10 décembre 2026).
