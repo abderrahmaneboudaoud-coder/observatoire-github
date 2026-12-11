@@ -27,7 +27,7 @@ Sortie de `databricks/99_faisabilite.py` (calcul serverless, 10/12/2026) :
 | `%pip install lightgbm shap` | **OK** : lightgbm 4.7.0, shap 0.54.1, installés via le proxy de paquets de Databricks |
 | `api.github.com/rate_limit` | **Joignable** : statut 200 en GET, 0,2 s (une requête HEAD renvoyait 404, comme GitHub le fait hors Databricks) |
 | Écriture et lecture dans `/Volumes/workspace/raw/gharchive` | **OK** (`dbutils.fs.put` puis `head`) |
-| Envoi d'un fichier depuis le Codespace vers le Volume (SDK Databricks) | à tester |
+| Envoi d'un fichier depuis le Codespace vers le Volume (SDK Databricks) | **OK** (11/12/2026) : `scripts/test_envoi_volume.py`, envoi en 2,5 s, relu à l'identique. Le jeton Databricks doit avoir accès à toutes les API : un jeton limité à `files:read` est refusé (`PermissionDenied`) |
 
 Environnement observé : Python 3.12, numpy 2.3.4, pandas 2.3.3, scikit-learn 1.7.2, processeurs ARM (aarch64).
 
