@@ -19,8 +19,9 @@ tests = {
 for nom, url in tests.items():
     t0 = time.time()
     try:
-        r = requests.head(url, timeout=15, allow_redirects=True)
-        print(f"{nom:20} OK      statut={r.status_code}  {time.time()-t0:.1f}s")
+        # GET en flux (corps non téléchargé) : certains serveurs répondent 404 à un HEAD
+        with requests.get(url, timeout=15, stream=True) as r:
+            print(f"{nom:20} OK      statut={r.status_code}  {time.time()-t0:.1f}s")
     except Exception as e:
         print(f"{nom:20} BLOQUÉ  {type(e).__name__}")
 
