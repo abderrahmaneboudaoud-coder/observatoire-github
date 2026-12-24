@@ -112,4 +112,46 @@ print("  sans date (créés avant, ou privés puis rendus publics) :", top.where
 
 # COMMAND ----------
 
+display(spark.sql(f"""
+  SELECT COUNT(*) AS depots,
+         COUNT(langage) AS avec_langage,
+         SUM(CASE WHEN supprime THEN 1 ELSE 0 END) AS supprimes,
+         SUM(CASE WHEN est_organisation THEN 1 ELSE 0 END) AS organisations
+  FROM {CATALOG}.gold.dim_depot
+  WHERE supprime IS NOT NULL"""))
+display(spark.sql(f"SELECT * FROM {CATALOG}.gold.dim_langage ORDER BY 1 LIMIT 15"))
+
+# COMMAND ----------
+
+display(spark.sql(f"""
+  SELECT d.supprime,
+         COUNT(DISTINCT f.repo_name) AS depots,
+         ROUND(SUM(f.etoiles_comptes_faibles) / SUM(f.etoiles), 3) AS part_comptes_faibles,
+         ROUND(SUM(f.forks) / SUM(f.etoiles), 3) AS forks_par_etoile
+  FROM {CATALOG}.gold.fait_activite_horaire f
+  JOIN {CATALOG}.gold.dim_depot d USING (repo_name)
+  WHERE d.supprime IS NOT NULL
+  GROUP BY d.supprime"""))
+
+# COMMAND ----------
+
+display(spark.sql(f"""
+  WITH par_depot AS (
+    SELECT f.repo_name, d.supprime,
+           SUM(f.etoiles_comptes_faibles) / SUM(f.etoiles) AS part_faibles,
+           SUM(f.forks) / SUM(f.etoiles) AS forks_etoile
+    FROM {CATALOG}.gold.fait_activite_horaire f
+    JOIN {CATALOG}.gold.dim_depot d USING (repo_name)
+    WHERE d.supprime IS NOT NULL
+    GROUP BY f.repo_name, d.supprime
+    HAVING SUM(f.etoiles) >= 50)
+  SELECT supprime,
+         COUNT(*) AS depots,
+         ROUND(PERCENTILE(part_faibles, 0.5), 3) AS mediane_faibles,
+         ROUND(PERCENTILE(forks_etoile, 0.5), 3) AS mediane_forks,
+         SUM(CASE WHEN part_faibles >= 0.8 AND forks_etoile < 0.02 THEN 1 ELSE 0 END) AS profil_suspect
+  FROM par_depot GROUP BY supprime"""))
+
+# COMMAND ----------
+
 
