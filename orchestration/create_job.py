@@ -58,7 +58,8 @@ def main():
         git_source=jobs.GitSource(git_url=DEPOT, git_provider=jobs.GitProvider.GIT_HUB,
                                   git_branch=a.branche),
         tasks=taches,
-        parameters=[jobs.JobParameterDefinition(name="date", default="2025-08-23")],
+        parameters=[jobs.JobParameterDefinition(name="date", default="2025-08-23"),
+                    jobs.JobParameterDefinition(name="test_echec", default="non")],
         max_concurrent_runs=1)                          # jamais deux lancements en même temps (checkpoints)
 
     w = WorkspaceClient()
