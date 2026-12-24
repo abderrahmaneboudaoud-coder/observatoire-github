@@ -38,7 +38,7 @@ def construire(dag_id, **options):
             task_id="lot_databricks",
             databricks_conn_id="databricks_default",
             job_id=JOB_ID,
-            job_parameters={"date": "{{ ds }}"},
+            job_parameters={"date": "{{ ds }}", "test_echec": "{{ dag_run.conf.get('test_echec', 'non') }}"},
             wait_for_termination=True,
             polling_period_seconds=30)
         sante >> lot
