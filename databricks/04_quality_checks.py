@@ -77,3 +77,10 @@ display(pic.groupBy("repo_name").count().orderBy(F.col("count").desc()).limit(10
 # COMMAND ----------
 
 
+
+# COMMAND ----------
+
+# Test d'orchestration (tâche 3.6) : simule l'échec d'un contrôle bloquant, sans toucher aux données.
+dbutils.widgets.text("test_echec", "non")
+if dbutils.widgets.get("test_echec") == "oui":
+    raise Exception("Échec simulé d'un contrôle bloquant (test d'orchestration 3.6)")
