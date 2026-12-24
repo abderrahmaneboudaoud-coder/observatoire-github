@@ -54,4 +54,12 @@ print("robots :", s.where("is_bot").count())
 
 # COMMAND ----------
 
+s = spark.table(f"{CATALOG}.silver.events")
+print("heures présentes :", s.select("event_hour").distinct().count(), "/ 480")
+print("dates :", s.select("event_date").distinct().count(), "/ 20")
+print("actor_hash invalides :", s.where(~F.col("actor_hash").rlike("^[0-9a-f]{64}$")).count())
+print("part des robots :", round(100 * s.where("is_bot").count() / s.count(), 1), "%")
+
+# COMMAND ----------
+
 
