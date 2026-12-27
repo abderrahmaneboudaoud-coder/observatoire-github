@@ -1,10 +1,12 @@
-# Contrat n°8 : seuils des alertes. Valeurs provisoires ; calibrées par Salah en S3 (tâche 3.2).
-version: 1
+# Contrat n°8 : seuils des alertes. Calibrés par Salah (tâche 3.2) en rejouant les règles
+# sur les 20 jours de la période (fenêtre d'1 h, pas de 15 min, robots exclus).
+# Valables en mode rejeu : en direct, l'API ne montre qu'environ 10 % des étoiles.
+version: 2
 decollage:
-  vitesse_min: 20
-  acceleration_min: 0
+  vitesse_min: 12              # environ 14 dépôts signalés par heure (objectif : 5 à 20)
+  acceleration_min: 0          # l'accélération doit être strictement supérieure
   fenetres_consecutives: 2
 suspect:
-  acceleration_min: 50
+  acceleration_min: 20         # environ 25 dépôts par jour ; 69 % de ceux dont l'état est connu ont été supprimés
   ratio_forks_max: 0.02
   sans_autre_activite: true
