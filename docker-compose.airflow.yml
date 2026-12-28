@@ -1,0 +1,20 @@
+# Airflow pour l'orchestration (Abderrahmane, tâche 3.5). Séparé du docker-compose de Selimane.
+# Lancement : docker compose -f docker-compose.airflow.yml up -d   (lit le .env pour les identifiants)
+services:
+  airflow:
+    image: apache/airflow:2.10.4-python3.11
+    container_name: airflow
+    command: standalone
+    ports: ["8080:8080"]
+    environment:
+      _PIP_ADDITIONAL_REQUIREMENTS: "--constraint https://raw.githubusercontent.com/apache/airflow/constraints-2.10.4/constraints-3.11.txt apache-airflow-providers-databricks"
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+      AIRFLOW__CORE__DEFAULT_TIMEZONE: "UTC"
+      AIRFLOW_CONN_DATABRICKS_DEFAULT: '{"conn_type": "databricks", "host": "${DATABRICKS_HOST}", "password": "${DATABRICKS_TOKEN}"}'
+      DATABRICKS_JOB_ID: "${DATABRICKS_JOB_ID}"
+    volumes:
+      - ./orchestration/dags:/opt/airflow/dags
+      - ./:/opt/projet:ro            # pour lancer plus tard healthcheck_stream.py de Selimane
+      - airflow_home:/opt/airflow    # garde la base Airflow si on redémarre le conteneur
+volumes:
+  airflow_home:

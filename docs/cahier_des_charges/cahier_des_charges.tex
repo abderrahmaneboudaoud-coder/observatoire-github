@@ -17,7 +17,7 @@
   \setmainlanguage{french}
 \fi
 
-\usepackage[a4paper,margin=2.3cm,headheight=14pt]{geometry}
+\usepackage[a4paper,left=2.25cm,right=2.25cm,top=2.5cm,bottom=2.5cm,footskip=1.4cm,headheight=1.5cm]{geometry}
 \usepackage[table]{xcolor}
 \usepackage{booktabs,tabularx,longtable,array}
 \usepackage{enumitem}
@@ -27,12 +27,17 @@
 \usetikzlibrary{positioning,arrows.meta,fit,backgrounds}
 \usepackage{listings}
 \usepackage{caption}
+\usepackage{graphicx}
+\usepackage{wallpaper}
 \usepackage[hidelinks]{hyperref}
 \usepackage{xurl}
 \setlength{\emergencystretch}{3em}
 
 % ---------- Couleurs ----------
-\definecolor{navy}{HTML}{1E2761}
+\definecolor{navy}{RGB}{31,79,216}% bleu ENSIAS (myblue)
+\definecolor{myred}{RGB}{204,0,0}
+\definecolor{titre}{RGB}{23,43,77}% bleu nuit sobre pour les titres
+\definecolor{rowgray}{RGB}{245,245,245}
 \definecolor{gold}{HTML}{E8B84B}
 \definecolor{teal}{HTML}{0F766E}
 \definecolor{dbx}{HTML}{D9480F}
@@ -40,8 +45,8 @@
 \definecolor{amesurer}{HTML}{C2410C}
 
 % ---------- Mise en forme ----------
-\titleformat{\section}{\Large\bfseries\color{navy}}{\thesection}{0.8em}{}
-\titleformat{\subsection}{\large\bfseries\color{navy}}{\thesubsection}{0.8em}{}
+\titleformat{\section}{\Large\bfseries\color{titre}}{\thesection}{0.8em}{}[{\color{navy}\titlerule[0.6pt]}]
+\titleformat{\subsection}{\large\bfseries\color{titre}}{\thesubsection}{0.8em}{}
 \setlength{\parskip}{0.45em}
 \setlength{\parindent}{0pt}
 \setlist{itemsep=2pt,topsep=4pt}
@@ -49,10 +54,15 @@
 
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[L]{\normalfont\small\color{navy}Cahier des charges -- Observatoire GitHub}
-\fancyhead[R]{\normalfont\small\color{navy}ENSIAS -- Big Data \& Applications}
-\fancyfoot[C]{\normalfont\small\thepage}
-\renewcommand{\headrulewidth}{0.4pt}
+\fancyheadoffset{1cm}
+\renewcommand{\sectionmark}[1]{\markboth{\thesection\quad #1}{\thesection\quad #1}}
+\fancyhead[L]{\large\nouppercase{\rightmark}}% rightmark = première section de la page
+\fancyhead[R]{\includegraphics[width=0.07\textwidth]{logos/ensiasprisme.png}}
+\fancyfoot[L]{\large\textcolor{navy}{B}ig \textcolor{navy}{D}ata}
+\fancyfoot[C]{\thepage}
+\fancyfoot[R]{\large\textcolor{navy}{O}bservatoire \textcolor{navy}{G}itHub}
+\renewcommand{\headrulewidth}{1pt}
+\renewcommand{\footrulewidth}{1pt}
 
 \lstset{basicstyle=\ttfamily\small,backgroundcolor=\color{soft},frame=single,
   rulecolor=\color{soft},breaklines=true,columns=fullflexible,xleftmargin=4pt,xrightmargin=4pt,
@@ -73,36 +83,63 @@
 % Page de garde
 % ============================================================
 \begin{titlepage}
+\ThisLRCornerWallPaper{1}{logos/background.png}
 \centering
-{\color{navy}\rule{\linewidth}{1.2pt}}\\[0.6cm]
-{\large ÉCOLE NATIONALE SUPÉRIEURE D'INFORMATIQUE ET D'ANALYSE DES SYSTÈMES\\
-Université Mohammed V de Rabat}\\[0.4cm]
-{\normalsize Module Big Data \& Applications -- Projet fil rouge -- 2026-2027}\\[0.6cm]
-{\color{navy}\rule{\linewidth}{1.2pt}}\\[2cm]
+\begin{minipage}[c]{0.2\textwidth}
+  \includegraphics[width=\textwidth]{logos/ensias.png}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.55\textwidth}
+  \centering\vspace{1cm}
+  {\bfseries\scshape\Large \textcolor{myred}{É}cole \textcolor{myred}{N}ationale \textcolor{myred}{S}upérieure d'\textcolor{myred}{I}nformatique\\
+  et d'\textcolor{myred}{A}nalyse des \textcolor{myred}{S}ystèmes}\\[0.8cm]
+  \textbf{\large \textcolor{navy}{U}niversité \textcolor{navy}{M}ohammed \textcolor{navy}{V}}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.2\textwidth}
+  \flushright\includegraphics[width=\textwidth]{logos/um5logo.png}
+\end{minipage}
+\par\vspace{2.5cm}
 
-{\Huge\bfseries\color{navy} Cahier des charges}\\[0.6cm]
-{\LARGE Observatoire du marché des technologies\\[0.2cm] à partir de l'activité publique de GitHub}\\[1.2cm]
+{\Huge\bfseries \textcolor{myred}{C}ahier \textcolor{myred}{d}es \textcolor{myred}{C}harges\par}
+\vspace{0.7cm}
+{\Large\bfseries \textcolor{myred}{M}odule : \textcolor{navy}{B}ig \textcolor{navy}{D}ata \textcolor{navy}{\&} \textcolor{navy}{A}pplications -- \textcolor{navy}{P}rojet \par}
+\vspace{0.8cm}
 
-{\large Détection précoce des dépôts en décollage\\ et des campagnes de fausses étoiles}\\[2cm]
+\rule{\linewidth}{0.2mm}\par
+{\huge\bfseries Observatoire du marché des technologies\\[0.2cm] à partir de l'activité publique de GitHub\par}
+\rule{\linewidth}{0.2mm}\par
+\vspace{0.5cm}
+{\large\itshape Détection précoce des dépôts en décollage et des campagnes de fausses étoiles\par}
+\vspace{1cm}
 
-\begin{tabular}{ll}
-\textbf{Équipe} & BI\&A -- [Nom 1], [Nom 2], [Nom 3]\\
-\textbf{Enseignant} & Yasser El Madani El Alami\\
-\textbf{Jalon} & J1 -- Cahier des charges\\
-\textbf{Version} & 1.0 du \today\\
-\end{tabular}
+\begin{minipage}{0.5\textwidth}
+  \begin{flushleft}\large
+  \textbf{\textcolor{myred}{É}quipe BI\&A}\par\vspace{0.2cm}
+  Selimane \textsc{Ait Si Elmadani}\par
+  Abderrahmane \textsc{Boudaoud}\par
+  Salah Eddine \textsc{Abbassi}\par
+  \end{flushleft}
+\end{minipage}~
+\begin{minipage}{0.4\textwidth}
+  \begin{flushright}\large
+  \textbf{\textcolor{myred}{P}rof}\par\vspace{0.2cm}
+  \textsc{Pr. Y. El Madani El Alami}\par\vspace{0.4cm}
+  \textbf{\textcolor{myred}{J}alon} J1 -- v1.0\par
+  \end{flushright}
+\end{minipage}
 
 \vfill
-{\small Les valeurs signalées \amesurer{} sont à compléter avec les résultats des tests de faisabilité.}
+\vspace{0.3cm}
+{\large Année Universitaire 20\textcolor{myred}{26}-20\textcolor{myred}{27}\par}
 \end{titlepage}
 
 % ============================================================
 \section*{Historique des versions}
 \begin{tabularx}{\linewidth}{llY}
 \toprule
+\rowcolor{navy!10}
 \textbf{Version} & \textbf{Date} & \textbf{Modifications}\\
 \midrule
-0.1 & [date] & Structure et premiers éléments (jalon J0)\\
+0.1 & 8 décembre 2026 & Structure et premiers éléments (jalon J0)\\
 1.0 & \today & Version livrée au jalon J1, avec les résultats des tests de faisabilité\\
 \bottomrule
 \end{tabularx}
@@ -148,7 +185,7 @@ Les travaux existants prédisent la popularité d'un dépôt à partir de plusie
 \subsection{Dans le périmètre}
 \begin{itemize}
   \item Événements publics GitHub de six types : étoiles (\texttt{WatchEvent}), forks (\texttt{ForkEvent}), créations (\texttt{CreateEvent}), issues (\texttt{IssuesEvent}), pull requests (\texttt{PullRequestEvent}) et versions (\texttt{ReleaseEvent}).
-  \item Un historique de 16 à 20 jours tiré de GH Archive, et le flux en direct de l'API GitHub Events.
+  \item Un historique de 20 jours tiré de GH Archive (du 4 au 23 août 2025, voir section~\ref{sec:periode}), et le flux en direct de l'API GitHub Events.
   \item Les indicateurs de vitesse, d'accélération et de diversité des comptes, par dépôt et par heure.
   \item Un modèle de classification de la popularité à 14 jours, et des règles d'alerte.
   \item Un tableau de bord analytique et une collection d'alertes.
@@ -166,6 +203,7 @@ Les travaux existants prédisent la popularité d'un dépôt à partir de plusie
 \begin{itemize}
   \item \textbf{Durée} : 4 semaines de développement ; les sept jalons J0 à J6 sont regroupés par deux.
   \item \textbf{Horizon de la cible} : ramené de 30 à 14 jours pour limiter le volume d'historique.
+  \item \textbf{Période d'étude} : du 4 au 23 août 2025, avant le changement de l'API Events d'octobre 2025 (section~\ref{sec:periode}).
   \item \textbf{Coût} : uniquement des services gratuits (GitHub Codespaces, Databricks Free Edition, comptes et jetons gratuits).
   \item \textbf{Équipe} : 3 étudiants.
 \end{itemize}
@@ -177,6 +215,7 @@ Les travaux existants prédisent la popularité d'un dépôt à partir de plusie
 \subsection{Utilisateurs cibles}
 \begin{tabularx}{\linewidth}{L{3.6cm}Y}
 \toprule
+\rowcolor{navy!10}
 \textbf{Utilisateur} & \textbf{Besoin}\\
 \midrule
 Responsable recrutement ou ESN & Savoir quels langages et quels frameworks gagnent en popularité, semaine après semaine\\
@@ -198,14 +237,15 @@ Enseignant (évaluateur) & Vérifier le fonctionnement de bout en bout et la jus
 \subsection{Indicateurs}
 \begin{longtable}{L{3.2cm}L{6.4cm}L{2.4cm}L{2.4cm}}
 \toprule
+\rowcolor{navy!10}
 \textbf{Indicateur} & \textbf{Définition} & \textbf{Grain} & \textbf{Question}\\
 \midrule
 \endhead
-Vitesse $v(t)$ & Nombre d'étoiles (ou de forks) reçues pendant la fenêtre $t$ & dépôt, heure & QM2\\
-Vitesse lissée & Moyenne mobile de $v$ sur 3 fenêtres & dépôt, heure & QM2\\
-Accélération $a(t)$ & $a(t) = \bar v(t) - \bar v(t-1)$, calculée sur la vitesse lissée & dépôt, heure & QM2, QM3\\
-Vitesse relative & $v(t)$ rapportée au cumul d'étoiles du dépôt & dépôt, heure & QM2\\
-Diversité & Nombre de comptes distincts derrière les étoiles de la fenêtre & dépôt, heure & QM3\\
+Vitesse $v(h)$ & Nombre d'étoiles reçues pendant l'heure $h$ (robots exclus) & dépôt, heure & QM2\\
+Vitesse lissée $\bar v(h)$ & $(v(h) + v(h-1) + v(h-2)) / 3$ ; une heure sans événement compte pour 0 & dépôt, heure & QM2\\
+Accélération $a(h)$ & $a(h) = \bar v(h) - \bar v(h-1)$ & dépôt, heure & QM2, QM3\\
+Cumul d'étoiles & Étoiles depuis le début de la période jusqu'à $h$ incluse & dépôt, heure & QM2\\
+Part de comptes faibles & Part des étoiles des 48 premières heures venant de comptes « faibles » (au plus 2 événements sur toute la période) & dépôt & QM3\\
 Ratio forks / étoiles & Forks cumulés divisés par étoiles cumulées & dépôt & QM3, QM4\\
 Progression d'un langage & Étoiles de la semaine comparées à la semaine précédente & langage, semaine & QM1\\
 Part des robots & Événements émis par des comptes de robots sur le total & jour & QM5\\
@@ -221,6 +261,7 @@ Le projet respecte la règle des trois sources du module : un flux en direct, un
 \subsection{Description des sources}
 \begin{longtable}{L{2.6cm}L{4.1cm}L{4.1cm}L{3.6cm}}
 \toprule
+\rowcolor{navy!10}
  & \textbf{API GitHub Events} & \textbf{GH Archive} & \textbf{API GitHub Repos}\\
 \midrule
 \endhead
@@ -231,9 +272,28 @@ Authentification & Jeton personnel gratuit & Aucune & Même jeton\\
 Quotas & 60 requêtes par heure sans jeton, 5\,000 avec jeton~\cite{ghratelimit} & Aucun & Partagés avec l'API Events\\
 Historique & 300 événements au plus, des 30 derniers jours & Depuis le 12 février 2011 & --\\
 Licence & Conditions d'utilisation de GitHub & CC-BY 4.0, attribution obligatoire~\cite{gharchive} & Conditions d'utilisation de GitHub\\
-Limite principale & Pas conçue pour le temps réel : latence de 30\,s à 6\,h selon GitHub~\cite{ghevents} ; échantillon de l'activité & Volume élevé : environ 100 à 150\,Mo compressés par heure & Consomme le quota ; cache nécessaire\\
+Limite principale & Pas conçue pour le temps réel : latence de 30\,s à 6\,h selon GitHub~\cite{ghevents} ; échantillon de l'activité, fortement réduit depuis le 7 octobre 2025 & Volume élevé : 2,0\,Go compressés par jour en août 2025 ; couverture très réduite depuis octobre 2025 & Consomme le quota ; cache nécessaire\\
 \bottomrule
 \end{longtable}
+
+\subsection{Période d'étude}\label{sec:periode}
+Le 7 octobre 2025, GitHub a modifié l'API Events (contenus allégés, disponibilité quasi immédiate). Depuis, GH Archive, qui s'appuie sur cette API, ne capte plus qu'une petite partie de l'activité publique :
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+\rowcolor{navy!10}
+\textbf{Journée complète} & \textbf{5 août 2025} & \textbf{3 novembre 2026} & \textbf{Rapport}\\
+\midrule
+Événements & 3\,753\,576 & 105\,654 & $\times$36\\
+Étoiles (\texttt{WatchEvent}) & 136\,260 & 6\,202 & $\times$22\\
+Forks (\texttt{ForkEvent}) & 32\,320 & 1\,158 & $\times$28\\
+Taille compressée & 2,0\,Go & 97\,Mo & $\times$21\\
+\bottomrule
+\end{tabular}
+\end{center}
+La période d'étude retenue va donc du \textbf{4 au 23 août 2025} (20 jours, 480 fichiers horaires), avant les premiers tests de GitHub du 8 septembre 2025. Les dépôts suivis sont ceux créés entre le 4 et le 8 août 2025 : ils disposent ainsi de 48 heures d'observation et de 14 jours de suivi à l'intérieur de la période (\texttt{config/periode.yaml}).
+
+Conséquences : l'historique est complet et volumineux, adapté à la question de recherche ; le flux en direct actuel n'est qu'un échantillon, si bien que la démonstration se fait en mode rejeu et que les scores en direct sont sous-estimés.
 
 \subsection{Simulateur de rejeu}
 Le simulateur relit les fichiers GH Archive filtrés, trie les événements par date de création (\texttt{created\_at}) et les republie dans Kafka à un débit réglable ($\times$1, $\times$10, $\times$100). Comme les fichiers ont le même schéma que l'API, le reste de la chaîne traite indifféremment les deux sources. Le simulateur sert de source de secours et de source pour la démonstration.
@@ -241,25 +301,27 @@ Le simulateur relit les fichiers GH Archive filtrés, trie les événements par 
 \subsection{Résultats des tests de faisabilité (J1)}
 \begin{tabularx}{\linewidth}{Y L{4.2cm}}
 \toprule
+\rowcolor{navy!10}
 \textbf{Mesure} & \textbf{Résultat}\\
 \midrule
-Latence de l'API Events : médiane / 95\textsuperscript{e} centile & \amesurer\\
-Événements reçus par minute (flux en direct) & \amesurer\\
-Requêtes consommées par heure (avec ETag) & \amesurer\\
-Taux d'échantillonnage (flux en direct / GH Archive, même heure) & \amesurer\\
-Taille d'une journée GH Archive, compressée / décompressée & \amesurer\\
-Taille d'une journée après filtrage des six types utiles & \amesurer\\
-Databricks peut joindre \texttt{api.github.com} (oui / non) & \amesurer\\
-Databricks peut joindre \texttt{data.gharchive.org} (oui / non) & \amesurer\\
-Envoi d'un fichier du Codespace vers un Volume Databricks & \amesurer\\
+Latence de l'API Events (\texttt{WatchEvent}) : médiane / 95\textsuperscript{e} centile & 300 à 302\,s / 303 à 304\,s (environ 5\,min) ; tous types : 95\textsuperscript{e} centile > 27\,h, à cause d'anciens événements des pages 2 et 3\\
+Événements reçus par minute (flux en direct) & 245 à 264 (deux sessions de 30\,min, après-midi et nuit) ; 43\,\% appartiennent aux six types utiles\\
+Requêtes consommées par heure (avec ETag) & 150 à 162 (3 pages par cycle de 60\,s), soit environ 3\,\% du quota de 5\,000 ; aucune réponse 304\\
+Taux d'échantillonnage (flux en direct / GH Archive du 5 août 2025) & environ 10\,\% (350\,000 à 380\,000 événements par jour contre 3,75 millions)\\
+Taille d'une journée GH Archive, compressée / décompressée (5 août 2025) & 2,0\,Go / 14,7\,Go ; 3\,753\,576 événements\\
+Taille d'une journée après filtrage des six types utiles & environ 12\,\% des événements, soit environ 450\,000 (estimation)\\
+Disponibilité des 480 fichiers horaires de la période & tous présents (vérifié le 10 décembre 2026)\\
+Databricks peut joindre \texttt{api.github.com} (oui / non) & oui (200, 0,2\,s)\\
+Databricks peut joindre \texttt{data.gharchive.org} (oui / non) & oui (200, 0,3\,s)\\
+Envoi d'un fichier du Codespace vers un Volume Databricks & oui (SDK Databricks, 2,5\,s)\\
 \bottomrule
 \end{tabularx}
 
 \subsection{Volumétrie estimée}
 \begin{itemize}
-  \item \textbf{Brut} : 100 à 150\,Mo compressés par heure, soit 2,4 à 3,6\,Go par jour, soit 40 à 70\,Go compressés pour 16 à 20 jours.
-  \item \textbf{Après filtrage} : seuls six types d'événements sont conservés, ce qui réduit fortement le volume. Taux de réduction : \amesurer. Volume filtré total : \amesurer.
-  \item \textbf{Flux en direct} : \amesurer{} événements par minute, soit \amesurer{} par jour.
+  \item \textbf{Brut} (mesure du 5 août 2025) : 2,0\,Go compressés et 14,7\,Go décompressés par jour, soit environ 40\,Go compressés (300\,Go décompressés) pour les 20 jours de la période.
+  \item \textbf{Après filtrage} : seuls six types d'événements sont conservés, ce qui réduit fortement le volume. Taux de réduction : environ 88\,\% des événements écartés (estimation). Volume filtré total : environ 9 millions d'événements, soit environ 1\,Go de fichiers compressés.
+  \item \textbf{Flux en direct} (mesuré en décembre 2026) : 245 à 264 événements par minute, soit 350\,000 à 380\,000 par jour.
 \end{itemize}
 Le filtrage a lieu dès le téléchargement, avant l'envoi dans Databricks, pour rester dans les quotas de l'offre gratuite.
 
@@ -268,6 +330,7 @@ Le filtrage a lieu dès le téléchargement, avant l'envoi dans Databricks, pour
 % ============================================================
 \begin{longtable}{L{1.4cm}L{9.6cm}L{1.6cm}L{1.6cm}}
 \toprule
+\rowcolor{navy!10}
 \textbf{Id} & \textbf{Exigence} & \textbf{Priorité} & \textbf{Jalon}\\
 \midrule
 \endhead
@@ -291,6 +354,7 @@ Le filtrage a lieu dès le téléchargement, avant l'envoi dans Databricks, pour
 % ============================================================
 \begin{longtable}{L{1.6cm}L{2.8cm}L{10cm}}
 \toprule
+\rowcolor{navy!10}
 \textbf{Id} & \textbf{Catégorie} & \textbf{Exigence}\\
 \midrule
 \endhead
@@ -362,12 +426,13 @@ Airflow, dans le Codespace, orchestre le passage de l'une à l'autre. Une archit
 \subsection{Choix techniques justifiés}
 \begin{tabularx}{\linewidth}{L{3.6cm}Y}
 \toprule
+\rowcolor{navy!10}
 \textbf{Choix} & \textbf{Justification}\\
 \midrule
 Clé de partition Kafka = nom du dépôt & Tous les événements d'un dépôt arrivent dans l'ordre, dans la même partition, ce qui simplifie les calculs par dépôt.\\
-Nombre de partitions & \amesurer[à fixer selon le débit mesuré] ; dimensionné pour le débit maximal du rejeu ($\times$100).\\
+Nombre de partitions & 3, une par cœur du Codespace. Le flux en direct ne dépasse pas 5 événements par seconde et le rejeu $\times$100 environ 550 ; trois partitions suffisent et permettent trois consommateurs en parallèle.\\
 Fenêtre d'une heure, pas de 15 minutes & Compromis entre réactivité de l'alerte et stabilité de la vitesse.\\
-Watermark & \amesurer[à fixer d'après la latence mesurée] ; absorbe les événements en retard de l'API.\\
+Watermark & 30 minutes. La latence des \texttt{WatchEvent} est stable autour de 5\,min (95\textsuperscript{e} centile 304\,s) ; 30 minutes absorbent ce retard avec une marge, sans garder 27\,h d'état dans Spark.\\
 Accélération dans \texttt{foreachBatch} & Comparer deux fenêtres successives est simple dans un micro-lot, avec la vitesse précédente stockée dans MongoDB.\\
 Auto Loader en \texttt{availableNow} & Seul déclencheur de streaming autorisé en serverless ; ne traite que les nouveaux fichiers du Volume.\\
 Modèle en étoile en couche Gold & Format adapté à l'analyse décisionnelle et au tableau de bord.\\
@@ -413,11 +478,12 @@ Clé du message : \texttt{repo\_name}. Le même format est utilisé par le produ
 \subsection{Couche Gold (modèle en étoile)}
 \begin{tabularx}{\linewidth}{L{4.6cm}Y}
 \toprule
+\rowcolor{navy!10}
 \textbf{Table} & \textbf{Contenu}\\
 \midrule
-\texttt{fait\_activite\_horaire} & dépôt, heure, étoiles, forks, issues, pull requests, comptes distincts, vitesse, vitesse lissée, accélération\\
-\texttt{dim\_depot} & nom, langage principal, sujets, date de création, type de propriétaire (organisation ou compte)\\
-\texttt{dim\_langage} & langage, famille\\
+\texttt{fait\_activite\_horaire} & dépôt, heure, étoiles, forks, issues, pull requests, versions, étoiles venant de comptes faibles, vitesse, vitesse lissée, accélération, cumul d'étoiles\\
+\texttt{dim\_depot} & nom, propriétaire, date de création, dépôt suivi, langage principal, sujets, type de propriétaire (organisation ou compte), dépôt supprimé\\
+\texttt{dim\_langage} & langage, nombre de dépôts, étoiles de la période\\
 \texttt{dim\_temps} & heure, jour, semaine, jour de la semaine\\
 \bottomrule
 \end{tabularx}
@@ -427,7 +493,7 @@ Clé du message : \texttt{repo\_name}. Le même format est utilisé par le produ
 % ============================================================
 \begin{description}[leftmargin=0pt]
   \item[Population.] Dépôts créés pendant la période d'étude et ayant reçu au moins une étoile dans leurs 48 premières heures.
-  \item[Cible.] Le dépôt fait-il partie des \amesurer[X]\,\% de dépôts les plus étoilés, 14 jours après sa création ? (classification binaire)
+  \item[Cible.] Le dépôt fait-il partie des 10\,\% de dépôts les plus étoilés, 14 jours après sa création ? (classification binaire)
   \item[Variables.] Calculées uniquement sur les 48 premières heures : vitesse moyenne et maximale, accélération maximale, nombre d'heures d'accélération positive, comptes distincts, ratio étoiles / comptes, forks, issues, présence d'une version, langage, type de propriétaire, heure de création.
   \item[Modèles.] Une règle de référence (« plus de $N$ étoiles en 48 heures »), puis LightGBM.
   \item[Validation.] Découpage temporel (entraînement sur les premiers jours, test sur les derniers) pour éviter toute fuite d'information.
@@ -441,9 +507,10 @@ Clé du message : \texttt{repo\_name}. Le même format est utilisé par le produ
 % ============================================================
 \begin{tabularx}{\linewidth}{L{4cm}Y}
 \toprule
+\rowcolor{navy!10}
 \textbf{Contrôle} & \textbf{Règle}\\
 \midrule
-Complétude & Chaque heure attendue a un fichier ; le nombre d'événements est dans une fourchette normale (\amesurer[fourchette]).\\
+Complétude & Chaque heure attendue a un fichier ; le nombre d'événements est dans une fourchette normale (entre 50\,\% et 150\,\% de la moyenne horaire mesurée, environ 156\,000 événements bruts par heure en août 2025).\\
 Unicité & Aucun identifiant d'événement en double dans Silver.\\
 Validité & Types d'événements connus, dates valides, nom de dépôt au format \texttt{owner/repo}.\\
 Robots & Les comptes de robots (suffixe \texttt{[bot]}, robots connus) sont marqués et exclus des indicateurs.\\
@@ -476,11 +543,12 @@ Cohérence & Le cumul d'étoiles d'un dépôt ne diminue pas d'une heure à l'au
 \subsection{Équipe et rôles}
 \begin{tabularx}{\linewidth}{L{3.2cm}L{2.4cm}Y}
 \toprule
+\rowcolor{navy!10}
 \textbf{Rôle} & \textbf{Membre} & \textbf{Responsabilités}\\
 \midrule
-A -- Temps réel & [Nom 1] & Docker Compose, producteur, simulateur, Kafka, Spark Structured Streaming, alertes MongoDB, application du modèle au flux\\
-B -- Lakehouse et orchestration & [Nom 2] & Téléchargement filtré, Volume, Bronze, Silver, Gold, pseudonymisation, DAG Airflow, contrôles de qualité\\
-C -- Analytics et restitution & [Nom 3] & Indicateurs, jeu d'entraînement, modèles et MLflow, tableau de bord, coordination du rapport et de la vidéo\\
+A -- Temps réel & Selimane & Docker Compose, producteur, simulateur, Kafka, Spark Structured Streaming, alertes MongoDB, application du modèle au flux\\
+B -- Lakehouse et orchestration & Abderrahmane & Téléchargement filtré, Volume, Bronze, Silver, Gold, pseudonymisation, DAG Airflow, contrôles de qualité\\
+C -- Analytics et restitution & Salah & Indicateurs, jeu d'entraînement, modèles et MLflow, tableau de bord, coordination du rapport et de la vidéo\\
 \bottomrule
 \end{tabularx}
 
@@ -494,6 +562,7 @@ C -- Analytics et restitution & [Nom 3] & Indicateurs, jeu d'entraînement, mod�
 \subsection{Planning}
 \begin{tabularx}{\linewidth}{L{1.6cm}L{2.6cm}Y}
 \toprule
+\rowcolor{navy!10}
 \textbf{Semaine} & \textbf{Jalons} & \textbf{Contenu}\\
 \midrule
 1 & J0 + J1 & Équipe et sujet validés ; comptes créés ; tests de faisabilité ; cahier des charges\\
@@ -516,6 +585,7 @@ C -- Analytics et restitution & [Nom 3] & Indicateurs, jeu d'entraînement, mod�
 % ============================================================
 \begin{longtable}{L{4.4cm}L{1.5cm}L{8.6cm}}
 \toprule
+\rowcolor{navy!10}
 \textbf{Risque} & \textbf{Impact} & \textbf{Mesure prévue}\\
 \midrule
 \endhead
@@ -541,6 +611,7 @@ Le projet est considéré comme terminé lorsque :
   \item aucun secret ni aucun identifiant en clair ne figure dans le dépôt ou dans les couches Silver et Gold.
 \end{enumerate}
 
+\newpage
 % ============================================================
 \begin{thebibliography}{9}
 \bibitem{borges2016} H. Borges, A. Hora, M. T. Valente, « Predicting the Popularity of GitHub Repositories », \emph{PROMISE 2016}. arXiv:1607.04342.
@@ -552,18 +623,5 @@ Le projet est considéré comme terminé lorsque :
 \bibitem{dbxfree} Databricks, \emph{Databricks Free Edition limitations}, \url{https://docs.databricks.com/aws/en/getting-started/free-edition-limitations}.
 \bibitem{dbxserverless} Databricks, \emph{Serverless compute limitations}, \url{https://docs.databricks.com/aws/en/compute/serverless/limitations}.
 \end{thebibliography}
-
-% ============================================================
-\appendix
-\section{Glossaire}
-\begin{description}[leftmargin=0pt]
-  \item[Étoile (\emph{star}).] Marque d'intérêt d'un utilisateur pour un dépôt ; événement \texttt{WatchEvent}.
-  \item[Fork.] Copie d'un dépôt par un autre utilisateur, en vue de le réutiliser ou de le modifier.
-  \item[Fausse étoile.] Étoile achetée ou échangée pour gonfler artificiellement la popularité d'un dépôt.
-  \item[Vitesse, accélération.] Dérivées première et seconde du nombre cumulé d'étoiles dans le temps.
-  \item[Watermark.] Délai pendant lequel Spark attend les événements en retard avant de clore une fenêtre.
-  \item[Bronze, Silver, Gold.] Couches du lakehouse : données brutes, nettoyées, puis modélisées pour l'analyse.
-  \item[Architecture Lambda.] Architecture combinant une couche de traitement en flux et une couche de traitement par lots.
-\end{description}
 
 \end{document}
